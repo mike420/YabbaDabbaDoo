@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.0.4</td>
+    <td>
+        <ul>
+            <li>Fixed hundreds of "Not fixing potential mock references for field Dictionary`2 : Dictionary is not supported" warnings filling the log while the game loads the vehicles.</li>
+        </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.0.3</td>
     <td>
         <ul>            
