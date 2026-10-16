@@ -1,0 +1,148 @@
+# 🎯 YabbaDabbaDoo
+
+Build and drive a stone-age car! Stone rollers, a horn, headlights, a speedometer and a chest in the back. It smashes through trees and rocks, and even drives on water.
+<br>
+<br>
+
+## 💶 Donations: 
+
+If you enjoy using this Valheim mod, please consider making a small donation to help support its development and future updates.
+
+Even £1 or $1 would be greatly appreciated and would help more than you might think!
+
+Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account is NOT required!)
+
+<a href="https://www.paypal.com/donate/?hosted_button_id=BN8HEWHRMAREU">![](https://imgup.uk/i/n7Sg7WK9.png)</a>
+<br>
+<br>
+
+## ⭐ Features:
+
+  * A stone-age car you build with the hammer (Transport tab, near a forge by default). Default cost: 20 Wood, 20 Stone, 6 Leather Scraps, 4 Iron (configurable).
+  * A driver's seat and a passenger seat: press E on a seat to get in, E to get out (a passenger can also Jump out). You always step out beside the car, never through its roof (even if you quit the game sitting in it).
+  * Drive with W (Shift for full speed), S to brake and reverse, A/D to turn, Space for the handbrake. Pull the handbrake while turning at speed and the car slides round, leaving skid marks that fade after 30 seconds. The stone rollers roll and the whole car turns, and it can turn on the spot.
+  * The steering wheel turns as you steer, and the driver keeps their hands on it.
+  * Soft suspension that rolls over small rocks and bumps, with extra pull on hills so it climbs much as it drives on the flat.
+  * Smashes through trees, logs, stumps, rocks and bushes in its path, dropping their wood and stone as if chopped or mined.
+  * Optional: run over creatures smaller than the car. Players, tamed animals and bosses are never hurt.
+  * Floats and drives on water (a little slower, and it drifts in turns), with splashes, spray and a foam wake behind it. Can be turned off.
+  * Sounds: an engine that climbs through the gears, rumbling rollers, tyre squeal in hard corners, a thump on landing a jump, a horn (H) and a reversing beep. Each vehicle can have its own horn: the built-in one or one of six recorded horns.
+  * Headlights and tail lights that come on at night while someone drives, and brake lights that work day and night.
+  * A stone-and-brass speedometer while you drive, in mph or km/h. It hides while menus or the inventory are open.
+  * Runs on fuel: Resin for the bike, Surtling Cores for the one-seat car and Black Cores for the two-seat car (configurable, or none). Press Shift+E on a vehicle, or use the item on it from the hotbar, to fill it up. A fuel gauge shows beside the speedometer; out of fuel it only rolls and brakes. The cars also refuel themselves from fuel kept in their chest.
+  * A 6x4 car chest on the back. The lid opens while it is in use, and nobody can open it while someone else is driving.
+  * A stone-age bike too (Transport tab, near a stonecutter by default; 8 Wood, 10 Stone and 2 Iron, configurable). One seat and the same controls, horn, lights and speedometer as the car, but Space pulls a wheelie instead of the handbrake and it doesn't smash trees or stone, with all its driving and building settings of its own. Its handlebars turn as you steer, your hands stay on them, and it leans into the turns. It doesn't drive on water.
+  * A one-seat car too, YabbaDoo Car I (near a forge by default; 14 Wood, 14 Stone, 4 Leather Scraps and 3 Iron, configurable). The car's controls, handbrake, horn, lights, speedometer and chest, with all its driving and building settings of its own. It doesn't drive on water or smash trees and stone.
+  * Tipped over? Press E on it to set it back on its rollers.
+  * Move it without driving: look at it and press U, aim where it should go (scroll to turn it) and attack to put it down. It turns red where it can't go. Works alongside Easy Relocate, which leaves the car to this.
+  * Multiplayer ready: everyone sees the car, the lights, the steering and hears the horn. Driving settings and the cost are synced from the server.
+  * Settings and translation files reload while the game is running.
+
+<br>
+
+## 🎚️ Configuration:
+
+Settings are in `BepInEx/config/MagicMike.YabbaDabbaDoo.cfg` (or press F7, in game or on the main menu, to open a panel with the settings of all your installed Magic Mike mods).
+
+The Bike, Two Seat Car and Single Seat Car settings are synced from the server in multiplayer; the rest are each player's own. Changes made while the game is running take effect straight away.
+
+|| Section | Setting | Default | Description |
+|---|---|---|---|---|
+|| General Settings | Enable Plugin | true | Turn the mod on or off (restart required). |
+|| | Engine Volume | 1 | How loud the engine is, from 0 (silent) to 2 (twice as loud). |
+|| | Horn Key | H | Hold this key while driving to sound the horn. Everyone nearby hears it. |
+|| | Horn Volume | 0.5 | How loud the horn is, from 0 (silent) to 2 (twice as loud). |
+|| | Reversing Beep Volume | 0.5 | How loud the beep is while backing up, from 0 (off) to 2 (twice as loud). |
+|| | Move Key | U | Look at the empty car and press this to pick it up and put it down somewhere else. |
+|| | Show Controls | true | Show the driving controls each time you take the driver's seat. |
+|| | Controls Time | 12 | How many seconds the driving controls stay on screen (4 to 60). |
+|| Speedometer | Show Speedometer | true | Show a speedometer at the bottom of the screen while you sit in the car. |
+|| | Kilometres Per Hour | false | Read in km/h instead of mph. |
+|| | Size | 1 | How big the speedometer is (0.4 to 2.5). |
+|| | Height | 0 | Moves the speedometer up the screen, in pixels (-200 to 600). |
+|![](https://imgup.uk/i/98w6fSde.png)| Bike | Cruise Speed | 7 | The bike's speed holding W, in metres per second. |
+|| | Full Speed | 11 | The bike's speed holding Shift+W, in metres per second. |
+|| | Reverse Speed | 3 | The bike's speed backing up holding S, in metres per second. |
+|| | Acceleration | 5 | How quickly it picks up speed, in metres per second each second. Braking is twice as strong. |
+|| | Hill Power | 1 | Extra pull on hills. 0: plain physics. 1: hills feel like the flat. Up to 2: it speeds up going uphill. |
+|| | Coasting | 3 | How quickly it slows down with nothing held, in metres per second each second. |
+|| | Turn Rate | 70 | The fastest it turns while moving, in degrees per second. |
+|| | Turn On The Spot | 35 | How fast it turns standing still, in degrees per second (0: only while moving). |
+|| | Grip | 6 | How much it holds its line in a turn instead of sliding sideways. |
+|| | Run Over Creatures | false | Kill creatures smaller than the bike that it hits at 3 m/s or faster. Players, tamed animals and bosses are never hurt. |
+|| | Allow Moving | true | Players can pick the bike up with the move key and put it down somewhere else nearby. |
+|| | Cost | Wood:8, Stone:10, Iron:2 | What the bike costs to build, as Item:Amount pairs separated by commas (item prefab names). |
+|| | Crafting Station | Stonecutter | The station the bike must be built near, by the same names as the car's, or None. |
+|| | Horn Sound | Built-in | The bike's horn: Built-in, or Horn 1 to Horn 6 (recorded horns). Everyone hears the one the server has. |
+|| | Fuel Item | Resin | What the bike runs on (an item prefab name), or None to drive it without fuel. |
+|| | Fuel Capacity | 20 | How many of its fuel item the bike holds when full (1 to 200). |
+|| | Distance Per Fuel | 200 | How far the bike goes on one of its fuel item while driven, in metres. |
+|![](https://imgup.uk/i/AdSVhiVH.png)| Two Seat Car | Cruise Speed | 8 | Speed holding W, in metres per second (a running player does about 7). |
+|| | Full Speed | 13 | Speed holding Shift+W, in metres per second. |
+|| | Reverse Speed | 4 | Speed backing up holding S, in metres per second. |
+|| | Acceleration | 5 | How quickly it picks up speed, in metres per second each second. Braking is twice as strong. |
+|| | Hill Power | 1 | Extra pull on hills. 0: plain physics (it struggles up steep hills). 1: hills feel like the flat. Up to 2: it speeds up going uphill. |
+|| | Coasting | 3 | How quickly it slows down with nothing held, in metres per second each second. |
+|| | Turn Rate | 70 | The fastest it turns while moving, in degrees per second. |
+|| | Turn On The Spot | 35 | How fast it turns standing still, in degrees per second (0: only while moving). |
+|| | Grip | 6 | How much it holds its line in a turn instead of sliding sideways. |
+|| | Handbrake Grip | 1 | How much it still holds its line sliding on the handbrake at speed. Lower slides further. |
+|| | Drive On Water | true | The car floats and drives on water. Off: in deep water it floats but stalls. |
+|| | Smash Trees And Stone | true | Smash trees, logs, stumps, rocks and bushes in its path for their wood and stone. |
+|| | Smash Speed | 3 | How fast it must be going to smash through, in metres per second. |
+|| | Run Over Creatures | false | Kill creatures smaller than the car that it hits at the smash speed. Players, tamed animals and bosses are never hurt. |
+|| | Allow Moving | true | Players can pick the car up with the move key and put it down somewhere else nearby. |
+|| | Cost | Wood:20, Stone:20, LeatherScraps:6, Iron:4 | What the car costs to build, as Item:Amount pairs separated by commas (item prefab names). |
+|| | Crafting Station | Forge | The station it must be built near: Workbench, Forge, Stonecutter, ArtisanTable, BlackForge, GaldrTable, Cauldron, MeadKetill, FoodPreparationTable, a modded station's prefab name, or None. |
+|| | Horn Sound | Built-in | The car's horn: Built-in, or Horn 1 to Horn 6 (recorded horns). Everyone hears the one the server has. |
+|| | Fuel Item | BlackCore | What the car runs on (an item prefab name), or None to drive it without fuel. |
+|| | Fuel Capacity | 5 | How many of its fuel item the car holds when full (1 to 200). |
+|| | Distance Per Fuel | 1500 | How far the car goes on one of its fuel item while driven, in metres. |
+|| | Refuel From Chest | true | The car tops its tank up by itself from its fuel item kept in its chest (never while the chest is open). |
+|![](https://imgup.uk/i/wuwrPmEg.png)| Single Seat Car | Cruise Speed | 8 | The one-seat car's speed holding W, in metres per second. |
+|| | Full Speed | 13 | The one-seat car's speed holding Shift+W, in metres per second. |
+|| | Reverse Speed | 4 | The one-seat car's speed backing up holding S, in metres per second. |
+|| | Acceleration | 5 | How quickly it picks up speed, in metres per second each second. Braking is twice as strong. |
+|| | Hill Power | 1 | Extra pull on hills. 0: plain physics. 1: hills feel like the flat. Up to 2: it speeds up going uphill. |
+|| | Coasting | 3 | How quickly it slows down with nothing held, in metres per second each second. |
+|| | Turn Rate | 70 | The fastest it turns while moving, in degrees per second. |
+|| | Turn On The Spot | 35 | How fast it turns standing still, in degrees per second (0: only while moving). |
+|| | Grip | 6 | How much it holds its line in a turn instead of sliding sideways. |
+|| | Handbrake Grip | 1 | How much it still holds its line sliding on the handbrake at speed. Lower slides further. |
+|| | Run Over Creatures | false | Kill creatures smaller than the one-seat car that it hits at 3 m/s or faster. Players, tamed animals and bosses are never hurt. |
+|| | Allow Moving | true | Players can pick the one-seat car up with the move key and put it down somewhere else nearby. |
+|| | Cost | Wood:14, Stone:14, LeatherScraps:4, Iron:3 | What the one-seat car costs to build, as Item:Amount pairs separated by commas (item prefab names). |
+|| | Crafting Station | Forge | The station the one-seat car must be built near, by the same names as the car's, or None. |
+|| | Horn Sound | Built-in | The one-seat car's horn: Built-in, or Horn 1 to Horn 6 (recorded horns). Everyone hears the one the server has. |
+|| | Fuel Item | SurtlingCore | What the one-seat car runs on (an item prefab name), or None to drive it without fuel. |
+|| | Fuel Capacity | 10 | How many of its fuel item the one-seat car holds when full (1 to 200). |
+|| | Distance Per Fuel | 500 | How far the one-seat car goes on one of its fuel item while driven, in metres. |
+|| | Refuel From Chest | true | The one-seat car tops its tank up by itself from its fuel item kept in its chest (never while the chest is open). |
+
+<br>
+
+## 💻 Installation:
+
+### Automatic Install
+
+Plugin is created to be installed with r2modman or Gale.
+For Nexus downloads you will need to install manually.
+
+### Manual Install
+
+  * Un-zip and drag the `YabbaDabbaDoo` folder in your `BepInEx/plugins/` folder.
+
+<br>
+
+
+## 💥 Plugins Created by Magic Mike:
+  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/CoreWoodExtras/">Corewood Extras</a>
+  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/CorewoodFortified/">Corewood Fortified</a>
+  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/CorewoodAdditions/">Corewood Additions</a>
+  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/MyDirtyHoe/">My Dirty Hoe</a>
+  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/ChestPreview/">Chest Preview</a>
+  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/YabbaDabbaDoo/">YabbaDabbaDoo</a>
+
+<br>
+
+## 💬 Comments/Suggestions/Help: <a href="https://www.nexusmods.com/valheim/mods/2806">Nexus</a>, <a href="https://discord.gg/mnr36G6J4x">Discord</a>.

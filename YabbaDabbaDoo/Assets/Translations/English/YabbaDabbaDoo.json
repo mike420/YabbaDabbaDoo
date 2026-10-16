@@ -1,0 +1,20 @@
+{
+  "piece_mm_flintstone_car": "YabbaDoo Car II",
+  "piece_mm_flintstone_car_single": "YabbaDoo Car I",
+  "piece_mm_flintstone_car_single_desc": "A one-seat stone-age car with stone rollers. Feet not included.",
+  "piece_mm_flintstone_car_desc": "A stone-age car with stone rollers. Feet not included.",
+  "piece_mm_flintstone_bike": "YabbaDoo Bike",
+  "piece_mm_flintstone_bike_desc": "A stone-age bike with stone wheels. It leans into the turns.",
+  "ydd_ride_bike": "Ride",
+  "ydd_bike_controls": "W: go (Shift: faster)   S: brake / reverse   A/D: turn   Space: wheelie   H: horn   E: get off",
+  "ydd_drive": "Drive",
+  "ydd_ride": "Ride along",
+  "ydd_set_upright": "Set it back on its rollers",
+  "ydd_too_heavy": "You are carrying too much to drive",
+  "ydd_driving_controls": "W: go (Shift: faster)   S: brake / reverse   A/D: turn   Space: handbrake   H: horn   E: get out",
+  "ydd_chest": "Car Chest",
+  "ydd_move": "Move",
+  "ydd_move_help": "Aim where it should go and attack to put it down. Scroll to turn it. Block or {key} to leave it.",
+  "ydd_moved": "Car moved",
+  "ydd_move_cancelled": "Car left where it was"
+}

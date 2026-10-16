@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Visual Studio solution builds get this through JotunnLib (from the solution folder); this covers building the project on its own -->
+  <Import Project="$(MSBuildThisFileDirectory)..\Environment.props" Condition="'$(SolutionDir)' == '' And Exists('$(MSBuildThisFileDirectory)..\Environment.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{DEAF4438-8089-40ED-8175-398E1261D45B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>YabbaDabbaDoo</RootNamespace>
+    <AssemblyName>YabbaDabbaDoo</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>12.0</LangVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>preview</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>
+    </DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>preview</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
+    <StartAction>Program</StartAction>
+    <StartProgram>$(VALHEIM_INSTALL)\valheim.exe</StartProgram>
+    <StartArguments>-console</StartArguments>
+    <StartWorkingDirectory>$(VALHEIM_INSTALL)</StartWorkingDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\flintstones" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\IgnoreAccessModifiers.cs" />
+    <Compile Include="YabbaDabbaDooMod.cs" />
+    <Compile Include="MainConfig.cs" />
+    <Compile Include="VehicleSettings.cs" />
+    <Compile Include="LocalisedText.cs" />
+    <Compile Include="PieceAssets.cs" />
+    <Compile Include="Misc\FileWatcher.cs" />
+    <Compile Include="Vehicles\BikePrefab.cs" />
+    <Compile Include="Vehicles\CarPrefab.cs" />
+    <Compile Include="Vehicles\CarSeat.cs" />
+    <Compile Include="Vehicles\CarSkids.cs" />
+    <Compile Include="Vehicles\CarSound.cs" />
+    <Compile Include="Vehicles\CarMover.cs" />
+    <Compile Include="Vehicles\ControlsHint.cs" />
+    <Compile Include="Vehicles\CarSplash.cs" />
+    <Compile Include="Vehicles\CarWake.cs" />
+    <Compile Include="Vehicles\DriverArms.cs" />
+    <Compile Include="Vehicles\FlintstoneCar.cs" />
+    <Compile Include="Vehicles\SpeedometerHud.cs" />
+    <Compile Include="Patches\Container_Patches.cs" />
+    <Compile Include="Patches\EasyRelocate_Patches.cs" />
+    <Compile Include="Patches\Input_Patches.cs" />
+    <Compile Include="Patches\Piece_Patches.cs" />
+    <Compile Include="Patches\Player_Patches.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\Shared\ModSettings\*.cs">
+      <Link>ModSettings\%(Filename)%(Extension)</Link>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Package\icon.png" />
+    <Content Include="Package\manifest.json" />
+    <Content Include="Package\CHANGELOG.md" />
+    <Content Include="Package\README.md" />
+    <Content Include="UpdateManifest.ps1" Visible="false" />
+    <Content Include="UpdateNexusReadme.ps1" Visible="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" Visible="false" />
+    <None Include="packages.config" Visible="false" />
+    <None Include="README.md" Visible="false" />
+    <None Include="Nexus\README.txt" />
+    <None Include="Assets\Translations\English\YabbaDabbaDoo.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="JotunnLib">
+      <Version>2.30.2</Version>
+    </PackageReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="GetAssemblyVersion" AfterTargets="$(AfterTargets)">
+    <GetAssemblyIdentity AssemblyFiles="$(TargetPath)">
+      <Output TaskParameter="Assemblies" ItemName="Targets" />
+    </GetAssemblyIdentity>
+    <ItemGroup>
+      <AssemblyVersions Include="@(Targets->'%(Version)')" />
+    </ItemGroup>
+    <PropertyGroup>
+      <AssemblyVersion>%(AssemblyVersions.Identity)</AssemblyVersion>
+      <Major>$(AssemblyVersion.Split('.')[0])</Major>
+      <Minor>$(AssemblyVersion.Split('.')[1])</Minor>
+      <Patch>$(AssemblyVersion.Split('.')[2])</Patch>
+      <PackageName>$(AssemblyName)_v$(Major).$(Minor).$(Patch)</PackageName>
+      <PackageVersion>$(Major).$(Minor).$(Patch)</PackageVersion>
+      <VersionString>$(Major).$(Minor).$(Patch)</VersionString>
+      <ThunderPackage>$(ProjectDir)\ThunderStore\$(PackageName)</ThunderPackage>
+      <NexusPackage>$(ProjectDir)\Nexus\$(PackageName)</NexusPackage>
+      <AssetsDir>$(ProjectDir)\Assets</AssetsDir>
+    </PropertyGroup>
+  </Target>
+  <Target Name="CopyOutputDLL" AfterTargets="GetAssemblyVersion">
+    <Error Text="DLL not found in target directory." Condition="!Exists('$(TargetDir)$(AssemblyName).dll')" />
+    <Copy SourceFiles="$(TargetDir)$(AssemblyName).dll" DestinationFolder="$(MOD_DEPLOYPATH)\$(AssemblyName)" OverwriteReadOnlyFiles="true" />
+  </Target>
+  <Target Name="CopyOutputAssets" AfterTargets="CopyOutputDLL">
+    <Error Text="Assets directory not found." Condition="!Exists('$(AssetsDir)')" />
+    <ItemGroup>
+      <LanguageFiles Include="$(AssetsDir)\Translations\English\YabbaDabbaDoo.json" Condition="Exists('$(AssetsDir)\Translations\English\YabbaDabbaDoo.json')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(LanguageFiles)" DestinationFolder="$(MOD_CONFIGPATH)\YabbaDabbaDoo\Translations\English" OverwriteReadOnlyFiles="true" />
+  </Target>
+  <UsingTask TaskName="WriteManifestFile" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v4.0.dll">
+    <ParameterGroup>
+      <ManifestFile ParameterType="System.String" Required="true" />
+      <AssemblyName ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+if (!System.IO.File.Exists(ManifestFile))
+{
+string content = @"{
+  ""name"": """ + AssemblyName + @""",
+  ""version_number"": ""1.0.0"",
+  ""website_url"": ""https://www.nexusmods.com/profile/MagicMikeMods/mods"",
+  ""description"": ""Your mod description goes here. Do not forget to replace the icon.png file with your own. Must be 256x256. Your Readme.md file will be copied from the one in your project folder."",
+  ""dependencies"": [
+    ""denikson-BepInExPack_Valheim-5.4.2333""
+]
+}";
+System.IO.File.WriteAllText(ManifestFile, content);
+}
+]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="UpdateManifestVersion" AfterTargets="CopyOutputDLL" Condition=" ('$(Configuration)|$(Platform)' == 'Release|AnyCPU') And ('$(OS)' == 'Windows_NT') ">
+    <WriteManifestFile ManifestFile="$(ProjectDir)Package\manifest.json" AssemblyName="$(AssemblyName)" />
+    <ItemGroup>
+      <ManifestFile Include="$(ProjectDir)Package\manifest.json" />
+    </ItemGroup>
+    <Message Text="ManifestFile is @(ManifestFile)" />
+    <Message Text="Updating version number in Package\manifest.json" Condition="Exists(@(ManifestFile))" />
+    <Exec Command="powershell.exe -ExecutionPolicy Bypass -Command &quot;&amp; { &amp; '$(ProjectDir)UpdateManifest.ps1' -manifestFile '@(ManifestFile)' -versionString '$(PackageVersion)' }&quot;" />
+  </Target>
+  <Target Name="UpdateNexusReadme" AfterTargets="UpdateManifestVersion" Condition=" ('$(Configuration)|$(Platform)' == 'Release|AnyCPU') And ('$(OS)' == 'Windows_NT') ">
+    <Message Text="Updating Nexus\README.txt from Package\README.md" />
+    <Exec Command="powershell.exe -ExecutionPolicy Bypass -Command &quot;&amp; { &amp; '$(ProjectDir)UpdateNexusReadme.ps1' -readmeFile '$(ProjectDir)Package\README.md' -nexusFile '$(ProjectDir)Nexus\README.txt' }&quot;" />
+  </Target>
+  <Target Name="MakeThunderstorePackage" AfterTargets="UpdateManifestVersion" Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <Error Text="manifest.json not found in Package directory." Condition="!Exists('$(ProjectDir)\Package\manifest.json')" />
+    <Error Text="icon.png not found in Package directory. Please note that Thunderstore requires this image to be 256x256 in dimension" Condition="!Exists('$(ProjectDir)\Package\icon.png')" />
+    <ItemGroup>
+      <LanguageFiles Include="$(AssetsDir)\Translations\English\YabbaDabbaDoo.json" Condition="Exists('$(AssetsDir)\Translations\English\YabbaDabbaDoo.json')" />
+      <PluginFiles Include="$(TargetDir)$(AssemblyName).dll" Condition="Exists('$(TargetDir)$(AssemblyName).dll')" />
+    </ItemGroup>
+    <ItemGroup>
+      <PackageFiles Include="$(ProjectDir)\Package\CHANGELOG.md" Condition="Exists('$(ProjectDir)\Package\CHANGELOG.md')" />
+      <PackageFiles Include="$(ProjectDir)\Package\README.md" Condition="Exists('$(ProjectDir)\Package\README.md')" />
+      <PackageFiles Include="$(ProjectDir)\Package\manifest.json" Condition="Exists('$(ProjectDir)\Package\manifest.json')" />
+      <PackageFiles Include="$(ProjectDir)\Package\icon.png" Condition="Exists('$(ProjectDir)\Package\icon.png')" />
+    </ItemGroup>
+    <MakeDir Directories="$(ThunderPackage)" />
+    <Copy SourceFiles="@(LanguageFiles)" DestinationFolder="$(ThunderPackage)\config\YabbaDabbaDoo\Translations\English" />
+    <Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(ThunderPackage)\plugins" />
+    <Copy SourceFiles="@(PackageFiles)" DestinationFolder="$(ThunderPackage)" />
+    <ZipDirectory SourceDirectory="$(ThunderPackage)" DestinationFile="ThunderStore\$(PackageName).zip" Overwrite="true" />
+    <RemoveDir Directories="$(ThunderPackage)" />
+  </Target>
+  <PropertyGroup>
+    <BuildDependsOn>
+      $(BuildDependsOn);
+      GetAssemblyVersion
+    </BuildDependsOn>
+  </PropertyGroup>
+</Project>

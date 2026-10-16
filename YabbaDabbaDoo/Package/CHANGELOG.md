@@ -1,0 +1,57 @@
+<table>
+<thead>
+  <tr>
+    <th>Version</th>
+    <th>Changes</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>1.0.3</td>
+    <td>
+        <ul>            
+            <li>Added a bike with its own driving and building settings, in a new Bike section of the settings: speeds, acceleration, turning, grip, running over creatures, moving, cost and crafting station. By default it is a little slower than the car, and costs 8 Wood, 10 Stone and 2 Iron.</li>
+            <li>The bike does not drive on water: in deep water it floats and stalls.</li>
+            <li>The bike does not smash trees or stone, but it can still run creatures over if Run Over Creatures is on.</li>
+            <li>Space pulls a wheelie on the bike instead of the handbrake: hold it while riding forward and the front wheel comes up, let go and it drops back down.</li>
+            <li>The bike has softer suspension that soaks up bumps, and no reversing beep.</li>
+            <li>Added YabbaDoo Car I, a one-seat car with the car's handbrake, horn, lights and chest, and its own driving and building settings in a new Single Seat Car section. Like the bike it does not drive on water or smash trees and stone, but it can run creatures over if Run Over Creatures is on. By default it drives like the car, and costs 14 Wood, 14 Stone, 4 Leather Scraps and 3 Iron at a forge.</li>
+            <li>Added a Horn Sound setting for each vehicle (car, one-seat car and bike): keep the built-in horn or pick one of six new recorded horns. A recorded horn plays from the start when you press H, repeats while you hold it, and finishes when you let go. It is synced from the server, so everyone hears the same horn.</li>
+            <li>The settings are rearranged: each vehicle has a section of its own (Bike, Two Seat Car and Single Seat Car), and the car's Driving and Building settings are now together in Two Seat Car. Settings you had changed are carried over to their new places the first time the game starts.</li>
+            <li>The vehicles now run on fuel: Resin for the bike, Surtling Cores for the one-seat car and Black Cores for the two-seat car. Add it with Shift+E on the vehicle, or by using the item on it from the hotbar. Driving burns it by the distance (coasting and standing still use none); out of fuel a vehicle only rolls and brakes. A fuel gauge shows beside the speedometer, and each vehicle has Fuel Item, Fuel Capacity and Distance Per Fuel settings (Fuel Item None drives without fuel). Vehicles already built start with an empty tank.</li>
+            <li>The two cars refuel themselves from their own chest: keep their fuel in it and they top the tank up as it empties (never while someone has the chest open). Can be turned off with each car's Refuel From Chest setting.</li>
+        </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>1.0.2</td>
+    <td>
+        <ul>
+            <li>Fixed the car missing from the hammer for some players, with "Failed to clone prefab, name already exists: mm_flintstone_car" and an error in the log (it depended on what other mods had loaded first).</li>
+            <li>Added the YabbaDoo Bike (Transport tab, near a stonecutter by default): one seat, the car's controls, lights, handbrake and speedometer, a higher horn and reversing beep, handlebars that turn as you steer, and it leans into the turns. New settings: Building → Bike Cost and Bike Crafting Station.</li>
+        </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>1.0.1</td>
+    <td>
+        <ul>
+            <li>Fixed light flicker at night.</li>
+            <li>Fixed Magic Mike's Mod Settings (F7) not saving: settings changed in the panel were lost when the game was closed. Changed server-synced settings are now also sent on to the other players when the panel closes.</li>
+            <li>Added a handbrake: hold Space (your jump key) while driving. Pull it while turning at speed and the car slides round. Jump no longer gets the driver out: use E (passengers can still jump out).<br>
+            Added skid marks: the handbrake leaves marks on the ground that fade away after 30 seconds.<br>
+            New setting: Driving → Handbrake Grip (how far it slides on the handbrake).<br>
+            New setting: Building → Crafting Station (which station the car must be built near: Forge by default, or None to build it anywhere).</li>
+        </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>1.0.0</td>
+    <td>
+        <ul>
+            <li>Initial release</li>
+        </ul>
+    </td>
+  </tr>
+</tbody>
+</table>
