@@ -56,7 +56,7 @@ namespace YabbaDabbaDoo.Vehicles
         {
             Player me = Player.m_localPlayer;
             KeyCode key = MainConfig.moveKey.Value.MainKey;
-            if (!car.Settings.AllowMoving.Value || key == KeyCode.None || me == null || Active || !CanPickUp(me, car, out _))
+            if (!car.GetSettings().AllowMoving.Value || key == KeyCode.None || me == null || Active || !CanPickUp(me, car, out _))
             {
                 return "";
             }
@@ -69,7 +69,7 @@ namespace YabbaDabbaDoo.Vehicles
             Player me = Player.m_localPlayer;
             if (Active)
             {
-                if (me == null || me.IsDead() || me.IsAttached() || me.InPlaceMode() || !s_car.Settings.AllowMoving.Value
+                if (me == null || me.IsDead() || me.IsAttached() || me.InPlaceMode() || !s_car.GetSettings().AllowMoving.Value
                     || !s_car.enabled || !s_car.CanBeMoved())
                 {
                     Stop("$ydd_move_cancelled");
@@ -84,7 +84,7 @@ namespace YabbaDabbaDoo.Vehicles
             }
             GameObject hover = me.GetHoverObject();
             FlintstoneCar car = hover != null ? hover.GetComponentInParent<FlintstoneCar>() : null;
-            if (car == null || !car.enabled || !car.Settings.AllowMoving.Value)
+            if (car == null || !car.enabled || !car.GetSettings().AllowMoving.Value)
             {
                 return;
             }

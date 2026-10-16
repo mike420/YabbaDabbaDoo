@@ -169,17 +169,18 @@ namespace YabbaDabbaDoo.Vehicles
 
         /// <summary>Where the front and back axles are, in its own space, as built.</summary>
         /// <summary>How fast it goes holding W, and with Shift: the car's settings or the bike's.</summary>
-        internal float CruiseSpeed => Settings.CruiseSpeed.Value;
-        internal float TopSpeed => Settings.RunSpeed.Value;
+        internal float CruiseSpeed => GetSettings().CruiseSpeed.Value;
+        internal float TopSpeed => GetSettings().RunSpeed.Value;
 
-        /// <summary>Its own driving and building settings: the car's, the one-seat car's or the bike's.</summary>
-        internal VehicleSettings Settings => m_bike ? MainConfig.Bike : m_single ? MainConfig.Single : MainConfig.Car;
+        /// <summary>Its own driving and building settings: the car's, the one-seat car's or the bike's. A method rather than
+        /// a property, so Jotunn does not follow it into the config file (and warn about its dictionaries) when it registers the pieces.</summary>
+        internal VehicleSettings GetSettings() => m_bike ? MainConfig.Bike : m_single ? MainConfig.Single : MainConfig.Car;
 
         /// <summary>The item it runs on; null if it needs none (its Fuel Item setting is None, or names no item the game has).</summary>
-        internal ItemDrop FuelItem => FuelPrefab(Settings.FuelItem?.Value);
+        internal ItemDrop FuelItem => FuelPrefab(GetSettings().FuelItem?.Value);
 
         /// <summary>How many of its fuel item it holds when full.</summary>
-        internal int FuelCapacity => Settings.FuelCapacity != null ? Settings.FuelCapacity.Value : 0;
+        internal int FuelCapacity => GetSettings().FuelCapacity != null ? GetSettings().FuelCapacity.Value : 0;
 
         /// <summary>How much fuel is in it, in items: every game can tell.</summary>
         internal float Fuel => m_nview != null && m_nview.IsValid() ? Mathf.Max(0f, m_nview.GetZDO().GetFloat(FuelKey, 0f) - m_fuelUsed) : 0f;
@@ -255,7 +256,7 @@ namespace YabbaDabbaDoo.Vehicles
             m_block = new MaterialPropertyBlock();
             if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
             {
-                m_sound = new CarSound(transform, m_hornPitch, Settings);
+                m_sound = new CarSound(transform, m_hornPitch, GetSettings());
                 m_splash = new CarSplash(this);
                 m_wake = new CarWake(this);
                 m_skids = new CarSkids(this);
@@ -765,7 +766,7 @@ namespace YabbaDabbaDoo.Vehicles
         private void RefuelFromChest()
         {
             ItemDrop fuel = FuelItem;
-            if (fuel == null || m_chest == null || Settings.RefuelFromChest == null || !Settings.RefuelFromChest.Value)
+            if (fuel == null || m_chest == null || GetSettings().RefuelFromChest == null || !GetSettings().RefuelFromChest.Value)
             {
                 return;
             }
@@ -817,11 +818,11 @@ namespace YabbaDabbaDoo.Vehicles
         /// <summary>The owner's: fuel burnt over this distance, written to the ZDO a hundredth of an item at a time.</summary>
         private void BurnFuel(float metres)
         {
-            if (FuelItem == null || Settings.FuelDistance == null)
+            if (FuelItem == null || GetSettings().FuelDistance == null)
             {
                 return;
             }
-            m_fuelUsed += metres / Mathf.Max(1f, Settings.FuelDistance.Value);
+            m_fuelUsed += metres / Mathf.Max(1f, GetSettings().FuelDistance.Value);
             if (m_fuelUsed >= 0.01f || Fuel <= 0f)
             {
                 float left = Fuel;
@@ -943,7 +944,7 @@ namespace YabbaDabbaDoo.Vehicles
 
             // In deep water it floats and stalls, unless it may drive on the water (then only if it ends up well under, rolled over say:
             // it bobs back up)
-            bool waterDriving = Settings.DriveOnWater != null && Settings.DriveOnWater.Value;   // (the bike and the one-seat car have no such setting)
+            bool waterDriving = GetSettings().DriveOnWater != null && GetSettings().DriveOnWater.Value;   // (the bike and the one-seat car have no such setting)
             Vector3 com = m_body.worldCenterOfMass;
             float depth = Floating.GetWaterLevel(com, ref m_water) - com.y;
             if (depth > (waterDriving ? 1.5f : 0.3f))
@@ -1093,13 +1094,13 @@ namespace YabbaDabbaDoo.Vehicles
             // Forward and back: W to go (Shift for more), S to brake and then back up, nothing held and it rolls to a stop
             float cruise = CruiseSpeed * (afloat ? WaterSpeed : 1f);
             float top = TopSpeed * (afloat ? WaterSpeed : 1f);
-            float accel = Settings.Acceleration.Value;
+            float accel = GetSettings().Acceleration.Value;
             float target, rate;
             if (!driven) { target = 0f; rate = 12f; }   // parked: held where it stands
             else if (handbrake) { target = 0f; rate = HandbrakeStop * (afloat ? WaterGrip : 1f); }   // the rollers locked: no drive, it skids to a stop
             else if (throttle > 0.1f && fuelled) { target = (run ? top : cruise) * throttle; rate = along < target ? accel : accel * 1.5f; }
-            else if (throttle < -0.1f || brake) { target = along > 1f || !fuelled ? 0f : -Settings.ReverseSpeed.Value * Mathf.Max(0.3f, -throttle); rate = along > 0f ? accel * 2f : accel * 0.6f; }
-            else { target = 0f; rate = Settings.Coasting.Value; }
+            else if (throttle < -0.1f || brake) { target = along > 1f || !fuelled ? 0f : -GetSettings().ReverseSpeed.Value * Mathf.Max(0.3f, -throttle); rate = along > 0f ? accel * 2f : accel * 0.6f; }
+            else { target = 0f; rate = GetSettings().Coasting.Value; }
 
             // Hills: what the slope takes off it (or adds, heading down) is given back while it drives or brakes against it, so it
             // climbs much as it goes on the flat. Not on the steepest slopes: past those it slides back as before.
@@ -1109,7 +1110,7 @@ namespace YabbaDabbaDoo.Vehicles
             {
                 float slope = Vector3.Angle(up, Vector3.up);
                 float fade = 1f - Mathf.Clamp01((slope - SteepestClimb) / (SteepestClimb * 0.5f));
-                rate += against * Settings.HillPower.Value * fade;
+                rate += against * GetSettings().HillPower.Value * fade;
             }
             float newAlong = Mathf.MoveTowards(along, target, rate * dt * share);
             float cap = Mathf.Max(Mathf.Abs(along), Mathf.Abs(target));
@@ -1126,10 +1127,10 @@ namespace YabbaDabbaDoo.Vehicles
             float speed = Mathf.Lerp(Mathf.Abs(along), planar, m_slide);
             float radius = Mathf.Lerp(MinRadius, MinRadius * 2.5f, Mathf.Clamp01(speed / Mathf.Max(1f, top)));
             radius = Mathf.Lerp(radius, MinRadius * 0.8f, m_slide);
-            float maxRate = Mathf.Min(speed / radius, Settings.TurnRate.Value * Mathf.Deg2Rad * (1f + 0.5f * m_slide));
+            float maxRate = Mathf.Min(speed / radius, GetSettings().TurnRate.Value * Mathf.Deg2Rad * (1f + 0.5f * m_slide));
             if (fuelled)
             {
-                maxRate = Mathf.Max(maxRate, Settings.TurnInPlace.Value * Mathf.Deg2Rad);   // (the engine turns it on the spot: not out of fuel)
+                maxRate = Mathf.Max(maxRate, GetSettings().TurnInPlace.Value * Mathf.Deg2Rad);   // (the engine turns it on the spot: not out of fuel)
             }
             if (m_slide < 0.1f)
             {
@@ -1142,7 +1143,7 @@ namespace YabbaDabbaDoo.Vehicles
 
             // The slide is taken out, and the velocity turns with the heading, so it follows its nose instead of drifting. Sliding on
             // the handbrake, much less of either: it carries on the way it was going while its nose comes round.
-            float gripNow = Settings.SlideGrip != null ? Mathf.Lerp(Settings.Grip.Value, Settings.SlideGrip.Value, m_slide) : Settings.Grip.Value;
+            float gripNow = GetSettings().SlideGrip != null ? Mathf.Lerp(GetSettings().Grip.Value, GetSettings().SlideGrip.Value, m_slide) : GetSettings().Grip.Value;
             float newSide = side * Mathf.Exp(-gripNow * (afloat ? WaterGrip : 1f) * dt * share * (driven ? 1f : 4f));
             Vector3 newV = v + forward * (newAlong - along) + right * (newSide - side);
 
@@ -1175,9 +1176,9 @@ namespace YabbaDabbaDoo.Vehicles
         private void Smash(float along)
         {
             Player driver = Player.m_localPlayer;
-            bool trees = Settings.Smash != null && Settings.Smash.Value;
-            bool creatures = Settings.SmashCreatures.Value;
-            float from = Settings.SmashSpeed != null ? Settings.SmashSpeed.Value : RunOverSpeed;
+            bool trees = GetSettings().Smash != null && GetSettings().Smash.Value;
+            bool creatures = GetSettings().SmashCreatures.Value;
+            float from = GetSettings().SmashSpeed != null ? GetSettings().SmashSpeed.Value : RunOverSpeed;
             if (!trees && !creatures || Mathf.Abs(along) < from || Time.time < m_smashAt
                 || driver == null || (object)driver.GetDoodadController() != this)
             {
