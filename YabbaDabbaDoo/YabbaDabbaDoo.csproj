@@ -79,7 +79,7 @@
     <Compile Include="Patches\Player_Patches.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\..\Shared\ModSettings\*.cs">
+    <Compile Include="..\Shared\ModSettings\*.cs">
       <Link>ModSettings\%(Filename)%(Extension)</Link>
     </Compile>
   </ItemGroup>
