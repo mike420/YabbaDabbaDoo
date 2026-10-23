@@ -1,7 +1,7 @@
 {
   "name": "YabbaDabbaDoo",
   "description": "Build and drive a stone-age car! Stone rollers, a horn, headlights, a speedometer and a chest in the back. It smashes through trees and rocks, and even drives on water.",
-  "version_number": "1.0.4",
+  "version_number": "1.0.5",
   "website_url": "https://discord.gg/mnr36G6J4x",
   "dependencies": [
     "denikson-BepInExPack_Valheim-5.4.2350",

@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.0.5</td>
+    <td>
+        <ul>
+            <li>Updated F7 control panel.</li>
+        </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.0.4</td>
     <td>
         <ul>
