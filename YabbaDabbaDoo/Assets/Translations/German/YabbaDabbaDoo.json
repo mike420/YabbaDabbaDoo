@@ -1,0 +1,20 @@
+{
+  "piece_mm_flintstone_car": "YabbaDoo-Wagen II",
+  "piece_mm_flintstone_car_single": "YabbaDoo-Wagen I",
+  "piece_mm_flintstone_car_single_desc": "Ein einsitziger Steinzeitwagen mit Steinrollen. Füße nicht inbegriffen.",
+  "piece_mm_flintstone_car_desc": "Ein Steinzeitwagen mit Steinrollen. Füße nicht inbegriffen.",
+  "piece_mm_flintstone_bike": "YabbaDoo-Rad",
+  "piece_mm_flintstone_bike_desc": "Ein Steinzeitfahrrad mit Steinrädern. Es legt sich in die Kurven.",
+  "ydd_ride_bike": "Fahren",
+  "ydd_bike_controls": "W: fahren (Shift: schneller)   S: bremsen / rückwärts   A/D: lenken   Leertaste: Wheelie   H: Hupe   E: absteigen",
+  "ydd_drive": "Fahren",
+  "ydd_ride": "Mitfahren",
+  "ydd_set_upright": "Wieder auf die Rollen stellen",
+  "ydd_too_heavy": "Du trägst zu viel, um zu fahren",
+  "ydd_driving_controls": "W: fahren (Shift: schneller)   S: bremsen / rückwärts   A/D: lenken   Leertaste: Handbremse   H: Hupe   E: aussteigen",
+  "ydd_chest": "Wagentruhe",
+  "ydd_move": "Bewegen",
+  "ydd_move_help": "Ziele dorthin, wo er hin soll, und greife an, um ihn abzustellen. Mausrad dreht ihn. Blocken oder {key}, um ihn stehen zu lassen.",
+  "ydd_moved": "Wagen bewegt",
+  "ydd_move_cancelled": "Wagen bleibt, wo er war"
+}

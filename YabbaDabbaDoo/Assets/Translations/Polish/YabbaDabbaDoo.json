@@ -1,0 +1,20 @@
+{
+  "piece_mm_flintstone_car": "Wóz YabbaDoo II",
+  "piece_mm_flintstone_car_single": "Wóz YabbaDoo I",
+  "piece_mm_flintstone_car_single_desc": "Jednoosobowy wóz z epoki kamienia na kamiennych wałkach. Stopy nie są dołączone.",
+  "piece_mm_flintstone_car_desc": "Wóz z epoki kamienia na kamiennych wałkach. Stopy nie są dołączone.",
+  "piece_mm_flintstone_bike": "Rower YabbaDoo",
+  "piece_mm_flintstone_bike_desc": "Rower z epoki kamienia z kamiennymi kołami. Pochyla się na zakrętach.",
+  "ydd_ride_bike": "Jedź",
+  "ydd_bike_controls": "W: jazda (Shift: szybciej)   S: hamulec / wstecz   A/D: skręt   Spacja: na tylnym kole   H: klakson   E: zsiądź",
+  "ydd_drive": "Prowadź",
+  "ydd_ride": "Jedź jako pasażer",
+  "ydd_set_upright": "Postaw z powrotem na wałkach",
+  "ydd_too_heavy": "Niesiesz za dużo, żeby prowadzić",
+  "ydd_driving_controls": "W: jazda (Shift: szybciej)   S: hamulec / wstecz   A/D: skręt   Spacja: hamulec ręczny   H: klakson   E: wysiądź",
+  "ydd_chest": "Skrzynia wozu",
+  "ydd_move": "Przesuń",
+  "ydd_move_help": "Wyceluj tam, gdzie ma stanąć, i zaatakuj, aby go postawić. Przewijaj, aby go obrócić. Blok lub {key}, aby go zostawić.",
+  "ydd_moved": "Wóz przesunięty",
+  "ydd_move_cancelled": "Wóz został na miejscu"
+}

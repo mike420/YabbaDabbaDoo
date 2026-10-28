@@ -53,13 +53,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Translations.cs" />
     <Compile Include="Properties\IgnoreAccessModifiers.cs" />
     <Compile Include="YabbaDabbaDooMod.cs" />
     <Compile Include="MainConfig.cs" />
     <Compile Include="VehicleSettings.cs" />
-    <Compile Include="LocalisedText.cs" />
     <Compile Include="PieceAssets.cs" />
-    <Compile Include="Misc\FileWatcher.cs" />
     <Compile Include="Vehicles\BikePrefab.cs" />
     <Compile Include="Vehicles\CarPrefab.cs" />
     <Compile Include="Vehicles\CarSeat.cs" />
@@ -96,7 +95,10 @@
     <None Include="packages.config" Visible="false" />
     <None Include="README.md" Visible="false" />
     <None Include="Nexus\README.txt" />
-    <None Include="Assets\Translations\English\YabbaDabbaDoo.json" />
+    <EmbeddedResource Include="Assets\Translations\English\YabbaDabbaDoo.json">
+      <LogicalName>translations/English.json</LogicalName>
+    </EmbeddedResource>
+    <None Include="Assets\Translations\**\YabbaDabbaDoo.json" Exclude="Assets\Translations\English\YabbaDabbaDoo.json" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="JotunnLib">
@@ -131,9 +133,9 @@
   <Target Name="CopyOutputAssets" AfterTargets="CopyOutputDLL">
     <Error Text="Assets directory not found." Condition="!Exists('$(AssetsDir)')" />
     <ItemGroup>
-      <LanguageFiles Include="$(AssetsDir)\Translations\English\YabbaDabbaDoo.json" Condition="Exists('$(AssetsDir)\Translations\English\YabbaDabbaDoo.json')" />
+      <LanguageFiles Include="$(AssetsDir)\Translations\**\YabbaDabbaDoo.json" />
     </ItemGroup>
-    <Copy SourceFiles="@(LanguageFiles)" DestinationFolder="$(MOD_CONFIGPATH)\YabbaDabbaDoo\Translations\English" OverwriteReadOnlyFiles="true" />
+    <Copy SourceFiles="@(LanguageFiles)" DestinationFiles="@(LanguageFiles->'$(MOD_CONFIGPATH)\YabbaDabbaDoo\Translations\%(RecursiveDir)%(Filename)%(Extension)')" OverwriteReadOnlyFiles="true" />
   </Target>
   <UsingTask TaskName="WriteManifestFile" TaskFactory="CodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.v4.0.dll">
     <ParameterGroup>
@@ -175,7 +177,7 @@ System.IO.File.WriteAllText(ManifestFile, content);
     <Error Text="manifest.json not found in Package directory." Condition="!Exists('$(ProjectDir)\Package\manifest.json')" />
     <Error Text="icon.png not found in Package directory. Please note that Thunderstore requires this image to be 256x256 in dimension" Condition="!Exists('$(ProjectDir)\Package\icon.png')" />
     <ItemGroup>
-      <LanguageFiles Include="$(AssetsDir)\Translations\English\YabbaDabbaDoo.json" Condition="Exists('$(AssetsDir)\Translations\English\YabbaDabbaDoo.json')" />
+      <LanguageFiles Include="$(AssetsDir)\Translations\**\YabbaDabbaDoo.json" />
       <PluginFiles Include="$(TargetDir)$(AssemblyName).dll" Condition="Exists('$(TargetDir)$(AssemblyName).dll')" />
     </ItemGroup>
     <ItemGroup>
@@ -185,7 +187,7 @@ System.IO.File.WriteAllText(ManifestFile, content);
       <PackageFiles Include="$(ProjectDir)\Package\icon.png" Condition="Exists('$(ProjectDir)\Package\icon.png')" />
     </ItemGroup>
     <MakeDir Directories="$(ThunderPackage)" />
-    <Copy SourceFiles="@(LanguageFiles)" DestinationFolder="$(ThunderPackage)\config\YabbaDabbaDoo\Translations\English" />
+    <Copy SourceFiles="@(LanguageFiles)" DestinationFiles="@(LanguageFiles->'$(ThunderPackage)\config\YabbaDabbaDoo\Translations\%(RecursiveDir)%(Filename)%(Extension)')" />
     <Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(ThunderPackage)\plugins" />
     <Copy SourceFiles="@(PackageFiles)" DestinationFolder="$(ThunderPackage)" />
     <ZipDirectory SourceDirectory="$(ThunderPackage)" DestinationFile="ThunderStore\$(PackageName).zip" Overwrite="true" />

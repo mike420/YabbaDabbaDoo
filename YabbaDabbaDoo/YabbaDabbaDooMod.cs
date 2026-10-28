@@ -23,10 +23,6 @@ namespace YabbaDabbaDoo
         internal const string PluginGUID = "MagicMike.YabbaDabbaDoo";
         internal const string PluginLink = "https://discord.gg/mnr36G6J4x";
 
-        private static char pds = Path.DirectorySeparatorChar;
-        public static readonly string _basePath = BepInEx.Paths.ConfigPath + pds + "YabbaDabbaDoo";
-        public static readonly string TranslationFilePath = _basePath + pds + "Translations";
-
         public static YabbaDabbaDooMod plugininstance;
 
         public static AssetBundle ydd;
@@ -35,9 +31,6 @@ namespace YabbaDabbaDoo
         private Harmony harmony;
 
         internal static ConfigFileWatcher ConfigFileWatcher;
-
-        private volatile bool translationsChanged;
-        private float translationReloadAt = -1f;
 
         public void Awake()
         {
@@ -52,36 +45,7 @@ namespace YabbaDabbaDoo
                 return;
             }
 
-            CheckForFolders();
-            // A broken translation file must not stop the car loading; the built-in English names cover it
-            bool loaded = true;
-            try
-            {
-                LoadLocalisationData(TranslationFilePath);
-            }
-            catch (Exception ex)
-            {
-                loaded = false;
-                Jotunn.Logger.LogWarning("[YabbaDabbaDoo] Could not load the translation files: " + ex.Message);
-            }
-            // An English file from an older version (or none: a manual install) is brought up to date, so it lists every text to translate
-            List<string> missing = LocalisedText.MissingEnglish();
-            if (missing.Count > 0)
-            {
-                if (loaded && LocalisedText.WriteMissingEnglish(TranslationFilePath, missing))
-                {
-                    Jotunn.Logger.LogInfo("[YabbaDabbaDoo] Added " + missing.Count + " new English text(s) to " + Path.Combine(Path.Combine(TranslationFilePath, "English"), "YabbaDabbaDoo.json") + ".");
-                }
-                else
-                {
-                    Jotunn.Logger.LogWarning("[YabbaDabbaDoo] " + missing.Count + " English translation(s) missing from " + TranslationFilePath + ", using built-in names for them.");
-                }
-            }
-            LocalisedText.AddMissingLocalisations();
-            FileWatcher.WatchTranslationChanges(TranslationFilePath, delegate
-            {
-                translationsChanged = true;
-            });
+            Translations.Load(this);
 
             if (!LoadAssetBundles())
             {
@@ -113,60 +77,7 @@ namespace YabbaDabbaDoo
             SpeedometerHud.Tick();
             CarMover.Tick();
             ControlsHint.Tick();
-            ReloadTranslationsIfChanged();
-        }
-
-        private void ReloadTranslationsIfChanged()
-        {
-            if (translationsChanged)
-            {
-                translationsChanged = false;
-                translationReloadAt = Time.time + 0.5f;
-            }
-            if (translationReloadAt >= 0f && Time.time >= translationReloadAt)
-            {
-                translationReloadAt = -1f;
-                try
-                {
-                    LocalisedText.Reload(() => LoadLocalisationData(TranslationFilePath));
-                }
-                catch (Exception ex)
-                {
-                    Jotunn.Logger.LogWarning("[YabbaDabbaDoo] Could not apply the reloaded translations: " + ex.Message);
-                }
-            }
-        }
-
-        public static void CheckForFolders()
-        {
-            if (!Directory.Exists(_basePath))
-            {
-                Jotunn.Logger.LogInfo("Creating YabbaDabbaDoo directory");
-                Directory.CreateDirectory(_basePath);
-            }
-            if (!Directory.Exists(TranslationFilePath))
-            {
-                Jotunn.Logger.LogInfo("Creating Translations folder");
-                Directory.CreateDirectory(TranslationFilePath);
-            }
-        }
-
-        public void LoadLocalisationData(string directory)
-        {
-            string[] fileSystemEntries = Directory.GetFileSystemEntries(directory, "*.json", SearchOption.AllDirectories);
-            string root = Path.GetFullPath(directory).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-            foreach (string path in fileSystemEntries)
-            {
-                // The language comes from the folder name, so a file sitting directly in Translations has none
-                string folder = Path.GetDirectoryName(Path.GetFullPath(path));
-                if (string.Equals(folder, root, StringComparison.OrdinalIgnoreCase))
-                {
-                    Jotunn.Logger.LogWarning("[YabbaDabbaDoo] Skipping " + path + ": translation files must be in a language folder, e.g. Translations" + pds + "English.");
-                    continue;
-                }
-                string language = new DirectoryInfo(folder).Name;
-                LocalisedText.Localization.AddJsonFile(language, File.ReadAllText(path));
-            }
+            Translations.Tick();
         }
 
         private void OnGUI()
@@ -178,6 +89,7 @@ namespace YabbaDabbaDoo
         {
             harmony?.UnpatchSelf();
             SpeedometerHud.Release();
+            Translations.Unload();
         }
 
         private static void UpdatePlugin()

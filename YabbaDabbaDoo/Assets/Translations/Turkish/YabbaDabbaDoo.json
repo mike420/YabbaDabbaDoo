@@ -1,0 +1,20 @@
+{
+  "piece_mm_flintstone_car": "YabbaDoo Araba II",
+  "piece_mm_flintstone_car_single": "YabbaDoo Araba I",
+  "piece_mm_flintstone_car_single_desc": "Taş silindirli, tek kişilik bir taş devri arabası. Ayaklar dahil değildir.",
+  "piece_mm_flintstone_car_desc": "Taş silindirli bir taş devri arabası. Ayaklar dahil değildir.",
+  "piece_mm_flintstone_bike": "YabbaDoo Bisiklet",
+  "piece_mm_flintstone_bike_desc": "Taş tekerlekli bir taş devri bisikleti. Virajlarda yatar.",
+  "ydd_ride_bike": "Sür",
+  "ydd_bike_controls": "W: ilerle (Shift: daha hızlı)   S: fren / geri   A/D: dön   Boşluk: şaha kalk   H: korna   E: in",
+  "ydd_drive": "Sür",
+  "ydd_ride": "Bin",
+  "ydd_set_upright": "Silindirlerinin üstüne geri koy",
+  "ydd_too_heavy": "Sürmek için çok fazla yük taşıyorsun",
+  "ydd_driving_controls": "W: ilerle (Shift: daha hızlı)   S: fren / geri   A/D: dön   Boşluk: el freni   H: korna   E: in",
+  "ydd_chest": "Araba Sandığı",
+  "ydd_move": "Taşı",
+  "ydd_move_help": "Gitmesi gereken yere nişan al ve bırakmak için saldır. Döndürmek için kaydır. Bırakmak için blok yap ya da {key}.",
+  "ydd_moved": "Araba taşındı",
+  "ydd_move_cancelled": "Araba olduğu yerde bırakıldı"
+}

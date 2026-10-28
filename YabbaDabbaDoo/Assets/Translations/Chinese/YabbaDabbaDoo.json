@@ -1,0 +1,20 @@
+{
+  "piece_mm_flintstone_car": "呀巴嘟车 II",
+  "piece_mm_flintstone_car_single": "呀巴嘟车 I",
+  "piece_mm_flintstone_car_single_desc": "一辆单座石器时代汽车，装有石头滚轮。不含脚。",
+  "piece_mm_flintstone_car_desc": "一辆石器时代汽车，装有石头滚轮。不含脚。",
+  "piece_mm_flintstone_bike": "呀巴嘟自行车",
+  "piece_mm_flintstone_bike_desc": "一辆装有石轮的石器时代自行车。转弯时会倾斜。",
+  "ydd_ride_bike": "骑行",
+  "ydd_bike_controls": "W：前进（Shift：加速）   S：刹车 / 倒车   A/D：转向   空格：翘头   H：喇叭   E：下车",
+  "ydd_drive": "驾驶",
+  "ydd_ride": "搭乘",
+  "ydd_set_upright": "把它扶回滚轮上",
+  "ydd_too_heavy": "你携带的东西太多，无法驾驶",
+  "ydd_driving_controls": "W：前进（Shift：加速）   S：刹车 / 倒车   A/D：转向   空格：手刹   H：喇叭   E：下车",
+  "ydd_chest": "车载箱",
+  "ydd_move": "移动",
+  "ydd_move_help": "瞄准要放置的位置并攻击来放下。滚动鼠标滚轮旋转。格挡或按 {key} 取消。",
+  "ydd_moved": "车已移动",
+  "ydd_move_cancelled": "车留在原处"
+}

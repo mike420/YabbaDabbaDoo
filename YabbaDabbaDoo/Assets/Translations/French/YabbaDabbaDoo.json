@@ -1,0 +1,20 @@
+{
+  "piece_mm_flintstone_car": "Voiture YabbaDoo II",
+  "piece_mm_flintstone_car_single": "Voiture YabbaDoo I",
+  "piece_mm_flintstone_car_single_desc": "Une voiture de l'âge de pierre à une place, sur rouleaux de pierre. Pieds non fournis.",
+  "piece_mm_flintstone_car_desc": "Une voiture de l'âge de pierre sur rouleaux de pierre. Pieds non fournis.",
+  "piece_mm_flintstone_bike": "Vélo YabbaDoo",
+  "piece_mm_flintstone_bike_desc": "Un vélo de l'âge de pierre aux roues de pierre. Il se penche dans les virages.",
+  "ydd_ride_bike": "Rouler",
+  "ydd_bike_controls": "W : avancer (Maj : plus vite)   S : freiner / reculer   A/D : tourner   Espace : roue arrière   H : klaxon   E : descendre",
+  "ydd_drive": "Conduire",
+  "ydd_ride": "Monter à bord",
+  "ydd_set_upright": "La remettre sur ses rouleaux",
+  "ydd_too_heavy": "Vous portez trop de choses pour conduire",
+  "ydd_driving_controls": "W : avancer (Maj : plus vite)   S : freiner / reculer   A/D : tourner   Espace : frein à main   H : klaxon   E : sortir",
+  "ydd_chest": "Coffre de la voiture",
+  "ydd_move": "Déplacer",
+  "ydd_move_help": "Visez l'endroit voulu et attaquez pour la poser. Molette pour la tourner. Parez ou {key} pour la laisser.",
+  "ydd_moved": "Voiture déplacée",
+  "ydd_move_cancelled": "Voiture laissée à sa place"
+}
