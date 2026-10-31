@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.0.6</td>
+    <td>
+    <ul>
+        <li>Re-built for Valheim 1.0.21.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.0.5</td>
     <td>
         <ul>

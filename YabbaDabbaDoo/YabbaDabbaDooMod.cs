@@ -18,7 +18,7 @@ namespace YabbaDabbaDoo
     internal class YabbaDabbaDooMod : BaseUnityPlugin
     {
         internal const string PluginName = "YabbaDabbaDoo";
-        internal const string PluginVersion = "1.0.5";
+        internal const string PluginVersion = "1.0.6";
         internal const string PluginAuthor = "MagicMike";
         internal const string PluginGUID = "MagicMike.YabbaDabbaDoo";
         internal const string PluginLink = "https://discord.gg/mnr36G6J4x";
