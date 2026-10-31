@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.0.7</td>
+    <td>
+    <ul>
+        <li>New setting, Lean Camera On Bike (General Settings): turn it off to keep the camera level while riding the bike, with the game's camera tilt on. The bike and rider still lean.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.0.6</td>
     <td>
     <ul>

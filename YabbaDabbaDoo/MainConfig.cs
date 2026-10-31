@@ -19,6 +19,7 @@ namespace YabbaDabbaDoo
         public static ConfigEntry<bool> modEnabled;
         public static ConfigEntry<bool> showControls;
         public static ConfigEntry<float> controlsTime;
+        public static ConfigEntry<bool> bikeCameraLean;
         public static ConfigEntry<float> engineVolume;
         public static ConfigEntry<KeyboardShortcut> hornKey;
         public static ConfigEntry<float> hornVolume;
@@ -63,6 +64,7 @@ namespace YabbaDabbaDoo
             moveKey = config.BindConfigInOrder("General Settings", "Move Key", defaultValue: new KeyboardShortcut(KeyCode.U), "Look at the vehicle (with no one using it) and press this key to pick it up and put it down somewhere else: aim where it should go, scroll to turn it, attack to put it down, block or this key again to leave it where it was.", synced: false, sectionOrder: true, settingOrder: true);
             showControls = config.BindConfigInOrder("General Settings", "Show Controls", defaultValue: true, "Show the driving controls each time you take the driver's seat.", synced: false, sectionOrder: true, settingOrder: true);
             controlsTime = config.BindConfigInOrder("General Settings", "Controls Time", defaultValue: 12f, "How many seconds the driving controls stay on screen (the last two fading out). They go sooner if you get out or another message takes their place.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(4f, 60f));
+            bikeCameraLean = config.BindConfigInOrder("General Settings", "Lean Camera On Bike", defaultValue: true, "On: with the game's camera tilt turned on, the camera leans with the bike in a turn. Off: it stays level while you ride the bike (the bike and rider still lean).", synced: false, sectionOrder: true, settingOrder: true);
 
 
             // The bike's: all of its own, in a section of its own

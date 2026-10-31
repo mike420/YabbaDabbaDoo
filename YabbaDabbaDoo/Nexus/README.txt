@@ -55,6 +55,7 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 [*][b]Move Key[/b] (default U) - Look at the empty car and press this to pick it up and put it down somewhere else.
 [*][b]Show Controls[/b] (default true) - Show the driving controls each time you take the driver's seat.
 [*][b]Controls Time[/b] (default 12) - How many seconds the driving controls stay on screen (4 to 60).
+[*][b]Lean Camera On Bike[/b] (default true) - With the game's camera tilt on, the camera leans with the bike in a turn. Off: it stays level (the bike and rider still lean).
 [/list]
 
 [b]Speedometer[/b]

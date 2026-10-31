@@ -75,6 +75,7 @@
     <Compile Include="Patches\EasyRelocate_Patches.cs" />
     <Compile Include="Patches\Input_Patches.cs" />
     <Compile Include="Patches\Piece_Patches.cs" />
+    <Compile Include="Patches\Camera_Patches.cs" />
     <Compile Include="Patches\Player_Patches.cs" />
   </ItemGroup>
   <ItemGroup>

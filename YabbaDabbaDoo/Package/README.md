@@ -56,6 +56,7 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 || | Move Key | U | Look at the empty car and press this to pick it up and put it down somewhere else. |
 || | Show Controls | true | Show the driving controls each time you take the driver's seat. |
 || | Controls Time | 12 | How many seconds the driving controls stay on screen (4 to 60). |
+|| | Lean Camera On Bike | true | With the game's camera tilt on, the camera leans with the bike in a turn. Off: it stays level (the bike and rider still lean). |
 || Speedometer | Show Speedometer | true | Show a speedometer at the bottom of the screen while you sit in the car. |
 || | Kilometres Per Hour | false | Read in km/h instead of mph. |
 || | Size | 1 | How big the speedometer is (0.4 to 2.5). |
