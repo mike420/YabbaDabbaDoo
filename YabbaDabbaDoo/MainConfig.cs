@@ -145,6 +145,9 @@ namespace YabbaDabbaDoo
             Single.RefuelFromChest = config.BindConfigInOrder("Single Seat Car", "Refuel From Chest", defaultValue: true, "On: the one-seat car tops its tank up by itself from its fuel item kept in its own chest (never while someone has the chest open). Off: only what you add by hand goes in. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
 
             CarryOverOldSections(config);
+
+            // Decimal settings rounded (and kept in range) whichever editor sets them
+            MagicMike.ModSettings.ConfigRounding.RoundAll(config);
         }
 
         /// <summary>The sections settings were kept in before, under their new names: the car's were in Driving and Building before 1.0.3.</summary>
