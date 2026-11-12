@@ -59,9 +59,7 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 || | Show Controls | true | Show the driving controls each time you take the driver's seat. |
 || | Controls Time | 12 | How many seconds the driving controls stay on screen (4 to 60). |
 || | Lean Camera On Bike | true | With the game's camera tilt on, the camera leans with the bike in a turn. Off: it stays level (the bike and rider still lean). |
-|| Glider | Allow Flight | true | On: you can fly while you wear the glider. Off: it is only something to wear. Synced from the server. |
-|| | Lift Off Running | true | On: in the glider, run (Shift) and press Space twice to lift off. Off: no lift off. Synced from the server. |
-|| | Cruise Speed | 12 | How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server. |
+|| Glider | Cruise Speed | 12 | How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server. |
 || | Top Speed | 20 | The fastest it can go, holding W or diving, in metres per second. Synced from the server. |
 || | Cost | Wood:10, LeatherScraps:10, Resin:5 | What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names). Read when the game loads. |
 || | Crafting Station | Workbench | The station the glider is crafted at, by the same names as the car's, or None. Read when the game loads. |

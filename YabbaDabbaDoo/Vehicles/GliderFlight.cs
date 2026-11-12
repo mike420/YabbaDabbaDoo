@@ -87,14 +87,14 @@ namespace YabbaDabbaDoo.Vehicles
                 s_prone = 0f;
                 s_lastJump = s_takeoff = -10f;
             }
-            if (s_flying && (!MainConfig.GliderFlight.Value || !Worn(player) || player.IsDead() || player.IsAttached() || player.IsSwimming() || player.InIntro()))
+            if (s_flying && (!Worn(player) || player.IsDead() || player.IsAttached() || player.IsSwimming() || player.InIntro()))
             {
                 Stop(player);
             }
             s_ready -= dt;
             if (!s_flying)
             {
-                if (!MainConfig.GliderFlight.Value || !MainConfig.GliderAutoTakeoff.Value || !Worn(player) || s_ready > 0f)
+                if (!Worn(player) || s_ready > 0f)
                 {
                     return true;
                 }
@@ -112,7 +112,7 @@ namespace YabbaDabbaDoo.Vehicles
         /// </summary>
         internal static void NoteJump(Player player)
         {
-            if (s_flying || player != Player.m_localPlayer || !MainConfig.GliderFlight.Value || !MainConfig.GliderAutoTakeoff.Value || !Worn(player))
+            if (s_flying || player != Player.m_localPlayer || !Worn(player))
             {
                 return;
             }

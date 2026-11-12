@@ -62,8 +62,6 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 
 [b]Glider[/b]
 [list]
-[*][b]Allow Flight[/b] (default true) - On: you can fly while you wear the glider. Off: it is only something to wear. Synced from the server.
-[*][b]Lift Off Running[/b] (default true) - On: in the glider, run (Shift) and press Space twice to lift off. Off: no lift off. Synced from the server.
 [*][b]Cruise Speed[/b] (default 12) - How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server.
 [*][b]Top Speed[/b] (default 20) - The fastest it can go, holding W or diving, in metres per second. Synced from the server.
 [*][b]Cost[/b] (default Wood:10, LeatherScraps:10, Resin:5) - What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names). Read when the game loads.
