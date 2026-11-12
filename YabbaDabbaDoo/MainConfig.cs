@@ -69,14 +69,6 @@ namespace YabbaDabbaDoo
             controlsTime = config.BindConfigInOrder("General Settings", "Controls Time", defaultValue: 12f, "How many seconds the driving controls stay on screen (the last two fading out). They go sooner if you get out or another message takes their place.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(4f, 60f));
             bikeCameraLean = config.BindConfigInOrder("General Settings", "Lean Camera On Bike", defaultValue: true, "On: with the game's camera tilt turned on, the camera leans with the bike in a turn. Off: it stays level while you ride the bike (the bike and rider still lean).", synced: false, sectionOrder: true, settingOrder: true);
 
-
-            // The glider (worn on the back): what it takes to craft, read when the game loads
-            GliderCost = config.BindConfigInOrder("Glider", "Cost", defaultValue: DefaultGliderCost, "What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names, e.g. Wood, LeatherScraps, Resin). Read when the game loads. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
-            GliderStation = config.BindConfigInOrder("Glider", "Crafting Station", defaultValue: "Workbench", "The crafting station the glider is crafted at: Workbench, Forge, Stonecutter, ArtisanTable, BlackForge, GaldrTable, Cauldron, MeadKetill or FoodPreparationTable, a modded station's prefab name, or None to craft it anywhere. Read when the game loads. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
-
-            GliderCruiseSpeed = config.BindConfigInOrder("Glider", "Cruise Speed", defaultValue: 12f, "How fast the glider goes with nothing held, in metres per second (it stalls at half of this, and drops its nose to pick the speed back up). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(8f, 30f));
-            GliderMaxSpeed = config.BindConfigInOrder("Glider", "Top Speed", defaultValue: 20f, "The fastest it can go, holding W or diving, in metres per second. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(10f, 50f));
-
             // The bike's: all of its own, in a section of its own
             Bike = new VehicleSettings { What = "bike", DefaultCost = DefaultBikeCost };
             Bike.CruiseSpeed = config.BindConfigInOrder("Bike", "Cruise Speed", defaultValue: 7f, "How fast the bike goes holding W, in metres per second (a running player does about 7). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(2f, 25f));
@@ -153,6 +145,14 @@ namespace YabbaDabbaDoo
             Single.FuelCapacity = config.BindConfigInOrder("Single Seat Car", "Fuel Capacity", defaultValue: 10, "How many of its fuel item the one-seat car holds when full. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<int>(1, 200));
             Single.FuelDistance = config.BindConfigInOrder("Single Seat Car", "Distance Per Fuel", defaultValue: 500f, "How far the one-seat car goes on one of its fuel item, in metres, while you drive it (coasting and standing still use none). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(10f, 10000f));
             Single.RefuelFromChest = config.BindConfigInOrder("Single Seat Car", "Refuel From Chest", defaultValue: true, "On: the one-seat car tops its tank up by itself from its fuel item kept in its own chest (never while someone has the chest open). Off: only what you add by hand goes in. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+
+
+            // The glider (worn on the back): what it takes to craft, read when the game loads
+            GliderCost = config.BindConfigInOrder("Glider", "Cost", defaultValue: DefaultGliderCost, "What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names, e.g. Wood, LeatherScraps, Resin). Read when the game loads. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+            GliderStation = config.BindConfigInOrder("Glider", "Crafting Station", defaultValue: "Workbench", "The crafting station the glider is crafted at: Workbench, Forge, Stonecutter, ArtisanTable, BlackForge, GaldrTable, Cauldron, MeadKetill or FoodPreparationTable, a modded station's prefab name, or None to craft it anywhere. Read when the game loads. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+
+            GliderCruiseSpeed = config.BindConfigInOrder("Glider", "Cruise Speed", defaultValue: 12f, "How fast the glider goes with nothing held, in metres per second (it stalls at half of this, and drops its nose to pick the speed back up). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(8f, 30f));
+            GliderMaxSpeed = config.BindConfigInOrder("Glider", "Top Speed", defaultValue: 20f, "The fastest it can go, holding W or diving, in metres per second. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(10f, 50f));
 
             CarryOverOldSections(config);
 
