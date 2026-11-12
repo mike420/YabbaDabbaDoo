@@ -326,6 +326,17 @@ namespace YabbaDabbaDoo.Vehicles
         }
     }
 
+    /// <summary>A player wearing the glider takes no fall damage, flying or not.</summary>
+    [HarmonyPatch(typeof(Character), nameof(Character.Damage))]
+    internal static class Character_Damage_Patch
+    {
+        private static bool Prefix(Character __instance, HitData hit)
+        {
+            Player player = __instance as Player;
+            return player == null || hit == null || hit.m_hitType != HitData.HitType.Fall || !GliderFlight.Worn(player);
+        }
+    }
+
     /// <summary>
     /// A worn glider's pilot, in flight: after the game has animated the player each frame, the arms are bent so the hands hold the
     /// glider's hand grips and the legs are raised (thighs forward, knees bent), as in a harness; eased in and out. For every player
