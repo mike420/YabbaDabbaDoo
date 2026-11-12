@@ -60,14 +60,6 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 [*][b]Lean Camera On Bike[/b] (default true) - With the game's camera tilt on, the camera leans with the bike in a turn. Off: it stays level (the bike and rider still lean).
 [/list]
 
-[b]Glider[/b]
-[list]
-[*][b]Cruise Speed[/b] (default 12) - How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server.
-[*][b]Top Speed[/b] (default 20) - The fastest it can go, holding W or diving, in metres per second. Synced from the server.
-[*][b]Cost[/b] (default Wood:10, LeatherScraps:10, Resin:5) - What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names). Read when the game loads.
-[*][b]Crafting Station[/b] (default Workbench) - The station the glider is crafted at, by the same names as the car's, or None. Read when the game loads.
-[/list]
-
 [b]Speedometer[/b]
 [list]
 [*][b]Show Speedometer[/b] (default true) - Show a speedometer at the bottom of the screen while you sit in the car.
@@ -144,6 +136,14 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 [*][b]Fuel Capacity[/b] (default 10) - How many of its fuel item the one-seat car holds when full (1 to 200).
 [*][b]Distance Per Fuel[/b] (default 500) - How far the one-seat car goes on one of its fuel item while driven, in metres.
 [*][b]Refuel From Chest[/b] (default true) - The one-seat car tops its tank up by itself from its fuel item kept in its chest (never while the chest is open).
+[/list]
+
+[b]Glider[/b]
+[list]
+[*][b]Cruise Speed[/b] (default 12) - How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server.
+[*][b]Top Speed[/b] (default 20) - The fastest it can go, holding W or diving, in metres per second. Synced from the server.
+[*][b]Cost[/b] (default Wood:10, LeatherScraps:10, Resin:5) - What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names). Read when the game loads.
+[*][b]Crafting Station[/b] (default Workbench) - The station the glider is crafted at, by the same names as the car's, or None. Read when the game loads.
 [/list]
 
 

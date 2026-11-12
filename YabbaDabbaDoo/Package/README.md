@@ -59,10 +59,6 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 || | Show Controls | true | Show the driving controls each time you take the driver's seat. |
 || | Controls Time | 12 | How many seconds the driving controls stay on screen (4 to 60). |
 || | Lean Camera On Bike | true | With the game's camera tilt on, the camera leans with the bike in a turn. Off: it stays level (the bike and rider still lean). |
-|| Glider | Cruise Speed | 12 | How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server. |
-|| | Top Speed | 20 | The fastest it can go, holding W or diving, in metres per second. Synced from the server. |
-|| | Cost | Wood:10, LeatherScraps:10, Resin:5 | What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names). Read when the game loads. |
-|| | Crafting Station | Workbench | The station the glider is crafted at, by the same names as the car's, or None. Read when the game loads. |
 || Speedometer | Show Speedometer | true | Show a speedometer at the bottom of the screen while you sit in the car. |
 || | Kilometres Per Hour | false | Read in km/h instead of mph. |
 || | Size | 1 | How big the speedometer is (0.4 to 2.5). |
@@ -125,6 +121,10 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 || | Fuel Capacity | 10 | How many of its fuel item the one-seat car holds when full (1 to 200). |
 || | Distance Per Fuel | 500 | How far the one-seat car goes on one of its fuel item while driven, in metres. |
 || | Refuel From Chest | true | The one-seat car tops its tank up by itself from its fuel item kept in its chest (never while the chest is open). |
+|| Glider | Cruise Speed | 12 | How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server. |
+|| | Top Speed | 20 | The fastest it can go, holding W or diving, in metres per second. Synced from the server. |
+|| | Cost | Wood:10, LeatherScraps:10, Resin:5 | What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names). Read when the game loads. |
+|| | Crafting Station | Workbench | The station the glider is crafted at, by the same names as the car's, or None. Read when the game loads. |
 
 <br>
 
