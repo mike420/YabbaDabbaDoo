@@ -60,6 +60,9 @@
     <Compile Include="VehicleSettings.cs" />
     <Compile Include="PieceAssets.cs" />
     <Compile Include="Vehicles\BikePrefab.cs" />
+    <Compile Include="Vehicles\GliderFit.cs" />
+    <Compile Include="Vehicles\GliderFlight.cs" />
+    <Compile Include="Vehicles\GliderItem.cs" />
     <Compile Include="Vehicles\CarPrefab.cs" />
     <Compile Include="Vehicles\CarSeat.cs" />
     <Compile Include="Vehicles\CarSkids.cs" />

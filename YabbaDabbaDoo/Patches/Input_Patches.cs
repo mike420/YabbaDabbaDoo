@@ -24,7 +24,7 @@ namespace YabbaDabbaDoo.Patches
     internal static class Player_SetControls_Patch
     {
         private static void Prefix(Player __instance, ref bool attack, ref bool attackHold, ref bool secondaryAttack, ref bool secondaryAttackHold,
-            ref bool block, ref bool blockHold, ref bool jump)
+            ref bool block, ref bool blockHold, ref bool jump, ref bool crouch, ref bool autoRun)
         {
             if (__instance != Player.m_localPlayer)
             {
@@ -33,6 +33,14 @@ namespace YabbaDabbaDoo.Patches
             if (__instance.GetDoodadController() is FlintstoneCar)
             {
                 jump = false;
+            }
+            if (jump && !GliderFlight.Gliding)
+            {
+                GliderFlight.NoteJump(__instance);   // (a second jump soon after the first, running, in the glider: lift off)
+            }
+            if (GliderFlight.Gliding)
+            {
+                jump = crouch = autoRun = false;   // (space climbs and ctrl dives: not a jump or a crouch; auto-run is off too)
             }
             if (CarMover.QuietCombat)
             {

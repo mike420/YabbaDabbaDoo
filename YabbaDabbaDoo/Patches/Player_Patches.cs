@@ -42,6 +42,8 @@ namespace YabbaDabbaDoo.Patches
     }
 
     /// <summary>
+    /// Quitting the game (or the game saving) while gliding: they would come back in the sky and fall. They are remembered on the ground
+    /// below, or on the nearest land if that is the sea.
     /// Quitting the game (or the game saving) while sat in a car: the game remembers where the player is, which is the seat, and they
     /// would come back standing on it, through the roof. They are remembered beside the car instead, where they would have got out.
     /// </summary>
@@ -55,7 +57,7 @@ namespace YabbaDabbaDoo.Patches
             {
                 return;
             }
-            Vector3? spot = FlintstoneCar.SatIn(player)?.LogoutSpot(player);
+            Vector3? spot = FlintstoneCar.SatIn(player)?.LogoutSpot(player) ?? GliderFlight.LogoutSpot(player);   // (in a car: beside it; gliding: on the ground)
             if (spot.HasValue)
             {
                 __instance.SetLogoutPoint(spot.Value);

@@ -14,8 +14,12 @@ namespace YabbaDabbaDoo
     {
         internal const string DefaultCost = "Wood:20, Stone:20, LeatherScraps:6, Iron:4";
         internal const string DefaultBikeCost = "Wood:8, Stone:10, Iron:2";
+        internal const string DefaultGliderCost = "Wood:10, LeatherScraps:10, Resin:5";
         internal const string DefaultSingleCost = "Wood:14, Stone:14, LeatherScraps:4, Iron:3";
 
+        public static ConfigEntry<string> GliderCost, GliderStation;
+        public static ConfigEntry<bool> GliderFlight, GliderAutoTakeoff;
+        public static ConfigEntry<float> GliderCruiseSpeed, GliderMaxSpeed;
         public static ConfigEntry<bool> modEnabled;
         public static ConfigEntry<bool> showControls;
         public static ConfigEntry<float> controlsTime;
@@ -66,6 +70,15 @@ namespace YabbaDabbaDoo
             controlsTime = config.BindConfigInOrder("General Settings", "Controls Time", defaultValue: 12f, "How many seconds the driving controls stay on screen (the last two fading out). They go sooner if you get out or another message takes their place.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(4f, 60f));
             bikeCameraLean = config.BindConfigInOrder("General Settings", "Lean Camera On Bike", defaultValue: true, "On: with the game's camera tilt turned on, the camera leans with the bike in a turn. Off: it stays level while you ride the bike (the bike and rider still lean).", synced: false, sectionOrder: true, settingOrder: true);
 
+
+            // The glider (worn on the back): what it takes to craft, read when the game loads
+            GliderCost = config.BindConfigInOrder("Glider", "Cost", defaultValue: DefaultGliderCost, "What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names, e.g. Wood, LeatherScraps, Resin). Read when the game loads. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+            GliderStation = config.BindConfigInOrder("Glider", "Crafting Station", defaultValue: "Workbench", "The crafting station the glider is crafted at: Workbench, Forge, Stonecutter, ArtisanTable, BlackForge, GaldrTable, Cauldron, MeadKetill or FoodPreparationTable, a modded station's prefab name, or None to craft it anywhere. Read when the game loads. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+
+            GliderFlight = config.BindConfigInOrder("Glider", "Allow Flight", defaultValue: true, "On: you can fly while you wear the glider. Off: it is only something to wear. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+            GliderAutoTakeoff = config.BindConfigInOrder("Glider", "Lift Off Running", defaultValue: true, "On: in the glider, run (Shift) and press Space twice to lift off (then W/S: faster/slower, A/D: turn, Space: climb, left ctrl: dive). Off: no lift off. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+            GliderCruiseSpeed = config.BindConfigInOrder("Glider", "Cruise Speed", defaultValue: 12f, "How fast the glider goes with nothing held, in metres per second (it stalls at half of this, and drops its nose to pick the speed back up). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(8f, 30f));
+            GliderMaxSpeed = config.BindConfigInOrder("Glider", "Top Speed", defaultValue: 20f, "The fastest it can go, holding W or diving, in metres per second. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(10f, 50f));
 
             // The bike's: all of its own, in a section of its own
             Bike = new VehicleSettings { What = "bike", DefaultCost = DefaultBikeCost };

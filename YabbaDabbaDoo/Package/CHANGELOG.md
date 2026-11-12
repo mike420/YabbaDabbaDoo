@@ -7,6 +7,25 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.0.9</td>
+    <td>
+    <ul>
+      <li>New: the YabbaDoo Glider, a hang glider you craft at a workbench and wear on your back (cape slot). Run and press Space twice to lift off; W/S faster or slower, A/D turn, Space climb, left Ctrl dive. It holds its height when you let go, stalls when too slow and lands you when slow near the ground. Your hands hold its grips and your legs are raised, and other players see it.</li>
+      <li>New: a Glider section in the settings: Allow Flight, Lift Off Running, Cruise Speed, Top Speed, Cost and Crafting Station.</li>
+      <li>If you log out while gliding you come back on the ground below, or on the nearest land if you were over the sea.</li>
+      <li>Controller support for the vehicles and the glider: D-pad down is the horn, the left bumper with Y picks a vehicle up to move it, the game's rotate controls turn it, and the glider flies with the left stick, Jump to climb and a held Crouch to dive. The on-screen hints show controller buttons when you use one.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>1.0.8</td>
+    <td>
+    <ul>
+      <li>Updated readme and links.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.0.7</td>
     <td>
     <ul>

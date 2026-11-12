@@ -5,6 +5,7 @@ using Jotunn.Utils;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using UnityEngine;
 using YabbaDabbaDoo.Vehicles;
@@ -18,7 +19,7 @@ namespace YabbaDabbaDoo
     internal class YabbaDabbaDooMod : BaseUnityPlugin
     {
         internal const string PluginName = "YabbaDabbaDoo";
-        internal const string PluginVersion = "1.0.7";
+        internal const string PluginVersion = "1.0.9";
         internal const string PluginAuthor = "MagicMike";
         internal const string PluginGUID = "MagicMike.YabbaDabbaDoo";
         internal const string PluginLink = "https://discord.gg/mnr36G6J4x";
@@ -130,12 +131,32 @@ namespace YabbaDabbaDoo
             {
                 Jotunn.Logger.LogError("Exception caught while adding the bike: " + ex);
             }
+            try
+            {
+                GliderItem.Register();
+            }
+            catch (Exception ex)
+            {
+                Jotunn.Logger.LogError("Exception caught while adding the glider: " + ex);
+            }
             PrefabManager.OnVanillaPrefabsAvailable -= AddPieces;
         }
 
         public static bool LoadAssetBundles()
         {
-            ydd = AssetUtils.LoadAssetBundleFromResources(yddBundle, Assembly.GetExecutingAssembly());
+            // Read into memory and loaded from there: Jotunn's own loader closes the resource stream at once, and a chunk-compressed
+            // bundle (what the bundle builder makes) reads from its stream as it is used, so every asset load would then fail
+            Assembly assembly = Assembly.GetExecutingAssembly();
+            string resource = assembly.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith(yddBundle));
+            if (resource != null)
+            {
+                using (Stream stream = assembly.GetManifestResourceStream(resource))
+                using (MemoryStream copy = new MemoryStream())
+                {
+                    stream.CopyTo(copy);
+                    ydd = AssetBundle.LoadFromMemory(copy.ToArray());
+                }
+            }
             if (ydd == null)
             {
                 Jotunn.Logger.LogError("Failed to load asset bundle with name: " + yddBundle);

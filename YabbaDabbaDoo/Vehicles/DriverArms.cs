@@ -75,7 +75,7 @@ namespace YabbaDabbaDoo.Vehicles
         /// A shoulder and elbow bent so the hand reaches <paramref name="target"/> (as near as the arm allows), the elbow swung towards
         /// <paramref name="elbowHint"/>; blended over the pose the game gave by <paramref name="weight"/>.
         /// </summary>
-        private static void Reach(Transform[] arm, Vector3 target, Vector3 elbowHint, float weight)
+        internal static void Reach(Transform[] arm, Vector3 target, Vector3 elbowHint, float weight)
         {
             Transform upper = arm[0], lower = arm[1], hand = arm[2];
             Quaternion upperWas = upper.localRotation, lowerWas = lower.localRotation;
@@ -125,7 +125,7 @@ namespace YabbaDabbaDoo.Vehicles
         }
 
         /// <summary>An arm's bones: from the humanoid rig if it is one, else by the bone names the game's player uses.</summary>
-        private static Transform[] Bones(Player player, HumanBodyBones upper, HumanBodyBones lower, HumanBodyBones hand, string upperName, string lowerName, string handName)
+        internal static Transform[] Bones(Player player, HumanBodyBones upper, HumanBodyBones lower, HumanBodyBones hand, string upperName, string lowerName, string handName)
         {
             Animator animator = player.GetComponentInChildren<Animator>();
             Transform[] bones = new Transform[3];

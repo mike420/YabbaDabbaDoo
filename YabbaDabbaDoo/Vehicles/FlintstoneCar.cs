@@ -107,7 +107,7 @@ namespace YabbaDabbaDoo.Vehicles
 
         // The driver's keys (their game owns the car)
         private float m_throttle, m_steerIn, m_steer;
-        private bool m_run, m_brake, m_handbrake;
+        private bool m_run, m_brake, m_handbrake, m_padHorn;
         private float m_inputAt = -99f;
         private float m_slide;            // 0 to 1: how much it is sliding on the handbrake (it eases off after letting go)
         private float m_turnSign = 1f;    // which way the steering turns it (backwards when backing up), kept while it slides
@@ -440,7 +440,7 @@ namespace YabbaDabbaDoo.Vehicles
             me.AttachStart(m_seats[seat], gameObject, hideWeapons: seat == DriverSeat, isBed: false, onShip: false, AttachAnimation, DetachOffset(m_seats[seat]), null);
             if (seat == DriverSeat)
             {
-                ControlsHint.Show(me, m_wheelie ? "$ydd_bike_controls" : "$ydd_driving_controls");
+                ControlsHint.Show(me, (m_wheelie ? "$ydd_bike_controls" : "$ydd_driving_controls") + (ZInput.IsGamepadActive() ? "_pad" : ""));
             }
         }
 
@@ -867,6 +867,7 @@ namespace YabbaDabbaDoo.Vehicles
             m_steerIn = Mathf.Clamp(moveDir.x, -1f, 1f);
             m_run = run;
             m_brake = block;
+            m_padHorn = !Typing() && ZInput.IsGamepadActive() && ZInput.GetButton("JoyDPadDown");   // (the horn on a controller: down on the d-pad)
             m_handbrake = !Typing() && (ZInput.GetButton("Jump") || ZInput.GetButton("JoyJump"));   // (the jump itself is kept from getting them out)
             if (Mathf.Abs(m_throttle) > 0.1f && !Fuelled && Time.time >= m_fuelWarnAt)
             {
@@ -889,6 +890,7 @@ namespace YabbaDabbaDoo.Vehicles
             m_run = false;
             m_brake = false;
             m_handbrake = false;
+            m_padHorn = false;
             m_slide = 0f;
         }
 
@@ -1554,7 +1556,7 @@ namespace YabbaDabbaDoo.Vehicles
         {
             Player me = Player.m_localPlayer;
             bool driving = me != null && (object)me.GetDoodadController() == this;
-            bool held = driving && !Typing() && MainConfig.Held(MainConfig.hornKey.Value);
+            bool held = driving && !Typing() && (MainConfig.Held(MainConfig.hornKey.Value) || m_padHorn);
             if (held != m_hornHeld || held && Time.time > m_hornUntil - 3f)
             {
                 m_hornHeld = held;

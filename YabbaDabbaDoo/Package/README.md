@@ -1,6 +1,6 @@
 # 🎯 YabbaDabbaDoo
 
-Build and drive a stone-age car! Stone rollers, a horn, headlights, a speedometer and a chest in the back. It smashes through trees and rocks, and even drives on water.
+Build and drive a stone-age car or bike, or take to the air in a wearable hang glider! Stone rollers, a horn, headlights, a speedometer and a chest in the back. It smashes through trees and rocks, drives on water, and works with a controller.
 <br>
 <br>
 
@@ -35,6 +35,8 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
   * A one-seat car too, YabbaDoo Car I (near a forge by default; 14 Wood, 14 Stone, 4 Leather Scraps and 3 Iron, configurable). The car's controls, handbrake, horn, lights, speedometer and chest, with all its driving and building settings of its own. It doesn't drive on water or smash trees and stone.
   * Tipped over? Press E on it to set it back on its rollers.
   * Move it without driving: look at it and press U, aim where it should go (scroll to turn it) and attack to put it down. It turns red where it can't go. Works alongside Easy Relocate, which leaves the car to this.
+  * The YabbaDoo Glider: a stone-age hang glider you craft (at a workbench by default; 10 Wood, 10 Leather Scraps and 5 Resin, configurable) and wear on your back, in the cape slot. Wear it, run (Shift) and press Space twice to lift off. In the air: W/S faster or slower (S also lets you sink until you land), A/D turn, Space climb, left Ctrl dive. Let go and it holds its height. Go too slow and the nose drops (a stall), and slow near the ground you land. You hang with your hands on the grips and your legs up, the strings follow your hands and legs, and other players see you fly. Log out in the air and you come back on the ground below, or on the nearest land if you were over the sea.
+  * Controller support: the vehicles drive with the left stick (Run for full speed, Jump for the handbrake or wheelie, Use to get out), D-pad down is the horn, and the left bumper with Y picks a vehicle up to move it (turn it with the game's rotate controls). The glider flies with the left stick (forward and back: faster and slower; sideways: turn), Jump to climb and a held Crouch to dive. The on-screen hints show the controller buttons when you use one.
   * Multiplayer ready: everyone sees the car, the lights, the steering and hears the horn. Driving settings and the cost are synced from the server.
   * Settings and translation files reload while the game is running.
 
@@ -57,6 +59,12 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 || | Show Controls | true | Show the driving controls each time you take the driver's seat. |
 || | Controls Time | 12 | How many seconds the driving controls stay on screen (4 to 60). |
 || | Lean Camera On Bike | true | With the game's camera tilt on, the camera leans with the bike in a turn. Off: it stays level (the bike and rider still lean). |
+|| Glider | Allow Flight | true | On: you can fly while you wear the glider. Off: it is only something to wear. Synced from the server. |
+|| | Lift Off Running | true | On: in the glider, run (Shift) and press Space twice to lift off. Off: no lift off. Synced from the server. |
+|| | Cruise Speed | 12 | How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server. |
+|| | Top Speed | 20 | The fastest it can go, holding W or diving, in metres per second. Synced from the server. |
+|| | Cost | Wood:10, LeatherScraps:10, Resin:5 | What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names). Read when the game loads. |
+|| | Crafting Station | Workbench | The station the glider is crafted at, by the same names as the car's, or None. Read when the game loads. |
 || Speedometer | Show Speedometer | true | Show a speedometer at the bottom of the screen while you sit in the car. |
 || | Kilometres Per Hour | false | Read in km/h instead of mph. |
 || | Size | 1 | How big the speedometer is (0.4 to 2.5). |
@@ -137,12 +145,18 @@ For Nexus downloads you will need to install manually.
 
 
 ## 💥 Plugins Created by Magic Mike:
-  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/CoreWoodExtras/">Corewood Extras</a>
-  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/CorewoodFortified/">Corewood Fortified</a>
-  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/CorewoodAdditions/">Corewood Additions</a>
-  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/MyDirtyHoe/">My Dirty Hoe</a>
-  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/ChestPreview/">Chest Preview</a>
-  * <a href="https://thunderstore.io/c/valheim/p/MagicMike/YabbaDabbaDoo/">YabbaDabbaDoo</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/CoreWoodExtras">Corewood Extras</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/CorewoodFortified">Corewood Fortified</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/CorewoodAdditions">Corewood Additions</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/MyDirtyHoe">My Dirty Hoe</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/ChestPreview">Chest Preview</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/YabbaDabbaDoo">YabbaDabbaDoo</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/BetterBuildMenu">Better Build Menu</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/BetterCrafting">Better Crafting</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/BetterEquipSlots">Better Equip Slots</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/ExtraInventorySlots">Extra Inventory Slots</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/VillagePlebs">Village Plebs</a>
+  * <a href="https://valheim.hexium.gg/mods/MagicMike/BodyReplacer">Body Replacer</a>
 
 <br>
 

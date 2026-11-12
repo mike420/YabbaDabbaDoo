@@ -38,6 +38,7 @@ namespace YabbaDabbaDoo.Vehicles
         private static Vector3 s_origin;
         private static float s_scroll;
         private static bool s_readingScroll;
+        private static float s_padTurnAt;
         private static float s_quietUntil;   // the click that put it down (or cancelled) doesn't also swing a weapon
 
         private static LineRenderer s_line, s_fromRing, s_toRing;
@@ -56,11 +57,12 @@ namespace YabbaDabbaDoo.Vehicles
         {
             Player me = Player.m_localPlayer;
             KeyCode key = MainConfig.moveKey.Value.MainKey;
-            if (!car.GetSettings().AllowMoving.Value || key == KeyCode.None || me == null || Active || !CanPickUp(me, car, out _))
+            bool pad = ZInput.IsGamepadActive();
+            if (!car.GetSettings().AllowMoving.Value || (key == KeyCode.None && !pad) || me == null || Active || !CanPickUp(me, car, out _))
             {
                 return "";
             }
-            return "\n[<color=yellow><b>" + MainConfig.moveKey.Value + "</b></color>] $ydd_move";
+            return "\n[<color=yellow><b>" + (pad ? PadKeys() : MainConfig.moveKey.Value.ToString()) + "</b></color>] $ydd_move";
         }
 
         /// <summary>Every frame, from the plugin.</summary>
@@ -135,7 +137,7 @@ namespace YabbaDabbaDoo.Vehicles
             s_ghost = MakeGhost(car);
             MakeLines();
             Hud.HidePieceSelection();
-            me.Message(MessageHud.MessageType.Center, Localization.instance.Localize("$ydd_move_help").Replace("{key}", MainConfig.moveKey.Value.ToString()));
+            me.Message(MessageHud.MessageType.Center, Localization.instance.Localize(ZInput.IsGamepadActive() ? "$ydd_move_help_pad" : "$ydd_move_help").Replace("{key}", ZInput.IsGamepadActive() ? PadKeys() : MainConfig.moveKey.Value.ToString()));
         }
 
         private static void Moving(Player me)
@@ -156,6 +158,12 @@ namespace YabbaDabbaDoo.Vehicles
                 s_yaw -= TurnStep;
             }
             s_scroll = Mathf.Clamp(s_scroll, -notch, notch);
+            float padTurn = PadTurn();
+            if (padTurn != 0f && Time.time >= s_padTurnAt)
+            {
+                s_yaw += TurnStep * padTurn;   // (a step every little while it is held, as the game does for a piece)
+                s_padTurnAt = Time.time + 0.2f;
+            }
 
             bool found = Aim(me, out Vector3 at, out Quaternion rotation);
             if (found)
@@ -482,7 +490,33 @@ namespace YabbaDabbaDoo.Vehicles
 
         private static bool Pressed()
         {
-            return MainConfig.Pressed(MainConfig.moveKey.Value);
+            return MainConfig.Pressed(MainConfig.moveKey.Value) || PadPressed();
+        }
+
+        // On a controller: the alt button held (the left bumper, by default) and Y, the way the game's own alternative actions are done
+        private static bool PadPressed()
+        {
+            return ZInput.IsGamepadActive() && ZInput.GetButton("JoyAltKeys") && ZInput.GetButtonDown("JoyButtonY");
+        }
+
+        private static string PadKeys()
+        {
+            return ZInput.instance.GetBoundKeyString("JoyAltKeys", true) + " + " + ZInput.instance.GetBoundKeyString("JoyButtonY", true);
+        }
+
+        // The game's own way to turn a piece you are placing, on a controller: the rotate button, and the right stick or the second button
+        private static float PadTurn()
+        {
+            if (!ZInput.IsGamepadActive())
+            {
+                return 0f;
+            }
+            if (ZInput.InputLayout == InputLayout.Default)
+            {
+                float x = ZInput.GetJoyRightStickX();
+                return ZInput.GetButton("JoyRotate") && Mathf.Abs(x) > 0.5f ? Mathf.Sign(x) : 0f;
+            }
+            return ZInput.GetButton("JoyRotate") ? -1f : ZInput.GetButton("JoyRotateRight") ? 1f : 0f;
         }
 
         private static bool Typing()
