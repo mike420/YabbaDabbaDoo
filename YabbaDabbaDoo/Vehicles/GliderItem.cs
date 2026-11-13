@@ -45,7 +45,7 @@ namespace YabbaDabbaDoo.Vehicles
             }
 
             PieceAssets.Init();
-            Sprite icon = RenderIcon(glider);
+            Sprite icon = YabbaDabbaDooMod.ydd.LoadAsset<Sprite>("flintstone_glider") ?? RenderIcon(glider);   // (the bundle's icon; drawn from the model if it has none)
             ItemDrop drop = glider.GetComponent<ItemDrop>();
             if (icon != null && drop != null)
             {

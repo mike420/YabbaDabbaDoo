@@ -28,10 +28,11 @@ Thank you for your support, and happy gaming! ...... (A Paypal account is NOT re
 [*]Sounds: an engine that climbs through the gears, rumbling rollers, tyre squeal in hard corners, a thump on landing a jump, a horn (H) and a reversing beep. Each vehicle can have its own horn: the built-in one or one of six recorded horns.
 [*]Headlights and tail lights that come on at night while someone drives, and brake lights that work day and night.
 [*]A stone-and-brass speedometer while you drive, in mph or km/h. It hides while menus or the inventory are open.
-[*]Runs on fuel: Resin for the bike, Surtling Cores for the one-seat car and Black Cores for the two-seat car (configurable, or none). Press Shift+E on a vehicle, or use the item on it from the hotbar, to fill it up. A fuel gauge shows beside the speedometer; out of fuel it only rolls and brakes. The cars also refuel themselves from fuel kept in their chest.
+[*]Runs on fuel: Resin for the bike, Surtling Cores for the one-seat car and Black Cores for the two-seat car and the 4x4 (configurable, or none). Press Shift+E on a vehicle, or use the item on it from the hotbar, to fill it up. A fuel gauge shows beside the speedometer; out of fuel it only rolls and brakes. The cars also refuel themselves from fuel kept in their chest.
 [*]A 6x4 car chest on the back. The lid opens while it is in use, and nobody can open it while someone else is driving.
 [*]A stone-age bike too (Transport tab, near a stonecutter by default; 8 Wood, 10 Stone and 2 Iron, configurable). One seat and the same controls, horn, lights and speedometer as the car, but Space pulls a wheelie instead of the handbrake and it doesn't smash trees or stone, with all its driving and building settings of its own. Its handlebars turn as you steer, your hands stay on them, and it leans into the turns. It doesn't drive on water.
 [*]A one-seat car too, YabbaDoo Car I (near a forge by default; 14 Wood, 14 Stone, 4 Leather Scraps and 3 Iron, configurable). The car's controls, handbrake, horn, lights, speedometer and chest, with all its driving and building settings of its own. It doesn't drive on water or smash trees and stone.
+[*]A 4x4 too, YabbaDoo 4x4 (near a forge by default; 30 Wood, 30 Stone, 8 Leather Scraps and 8 Iron, configurable). A rugged two-seater with the car's controls, handbrake, horn, lights, speedometer, chest, driving on water and smashing through trees and stone, with all its driving and building settings of its own. It runs on Black Cores by default and climbs hills better.
 [*]Tipped over? Press E on it to set it back on its rollers.
 [*]Move it without driving: look at it and press U, aim where it should go (scroll to turn it) and attack to put it down. It turns red where it can't go. Works alongside Easy Relocate, which leaves the car to this.
 [*]The YabbaDoo Glider: a stone-age hang glider you craft (at a workbench by default; 10 Wood, 10 Leather Scraps and 5 Resin, configurable) and wear on your back, in the cape slot. Wear it, run (Shift) and press Space twice to lift off. In the air: W/S faster or slower (S also lets you sink until you land), A/D turn, Space climb, left Ctrl dive. Let go and it holds its height. Go too slow and the nose drops (a stall), and slow near the ground you land. You hang with your hands on the grips and your legs up, the strings follow your hands and legs, and other players see you fly. Log out in the air and you come back on the ground below, or on the nearest land if you were over the sea.
@@ -45,7 +46,7 @@ Thank you for your support, and happy gaming! ...... (A Paypal account is NOT re
 
 Settings are in [b]BepInEx/config/MagicMike.YabbaDabbaDoo.cfg[/b] (or press F7, in game or on the main menu, to open a panel with the settings of all your installed Magic Mike mods).
 
-The Bike, Two Seat Car and Single Seat Car settings are synced from the server in multiplayer; the rest are each player's own. Changes made while the game is running take effect straight away.
+The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the server in multiplayer; the rest are each player's own. Changes made while the game is running take effect straight away.
 
 [b]General Settings[/b]
 [list]
@@ -136,6 +137,32 @@ The Bike, Two Seat Car and Single Seat Car settings are synced from the server i
 [*][b]Fuel Capacity[/b] (default 10) - How many of its fuel item the one-seat car holds when full (1 to 200).
 [*][b]Distance Per Fuel[/b] (default 500) - How far the one-seat car goes on one of its fuel item while driven, in metres.
 [*][b]Refuel From Chest[/b] (default true) - The one-seat car tops its tank up by itself from its fuel item kept in its chest (never while the chest is open).
+[/list]
+
+[b]4x4[/b]
+[list]
+[*][b]Cruise Speed[/b] (default 8) - Speed holding W, in metres per second (a running player does about 7).
+[*][b]Full Speed[/b] (default 13) - Speed holding Shift+W, in metres per second.
+[*][b]Reverse Speed[/b] (default 4) - Speed backing up holding S, in metres per second.
+[*][b]Acceleration[/b] (default 5) - How quickly it picks up speed, in metres per second each second. Braking is twice as strong.
+[*][b]Hill Power[/b] (default 1.5) - Extra pull on hills. 0: plain physics (it struggles up steep hills). 1: hills feel like the flat. Up to 2: it speeds up going uphill.
+[*][b]Coasting[/b] (default 3) - How quickly it slows down with nothing held, in metres per second each second.
+[*][b]Turn Rate[/b] (default 70) - The fastest it turns while moving, in degrees per second.
+[*][b]Turn On The Spot[/b] (default 35) - How fast it turns standing still, in degrees per second (0: only while moving).
+[*][b]Grip[/b] (default 8) - How much it holds its line in a turn instead of sliding sideways.
+[*][b]Handbrake Grip[/b] (default 1) - How much it still holds its line sliding on the handbrake at speed. Lower slides further.
+[*][b]Drive On Water[/b] (default true) - The 4x4 floats and drives on water. Off: in deep water it floats but stalls.
+[*][b]Smash Trees And Stone[/b] (default true) - Smash trees, logs, stumps, rocks and bushes in its path for their wood and stone.
+[*][b]Smash Speed[/b] (default 3) - How fast it must be going to smash through, in metres per second.
+[*][b]Run Over Creatures[/b] (default false) - Kill creatures smaller than the 4x4 that it hits at the smash speed. Players, tamed animals and bosses are never hurt.
+[*][b]Allow Moving[/b] (default true) - Players can pick the 4x4 up with the move key and put it down somewhere else nearby.
+[*][b]Cost[/b] (default Wood:30, Stone:30, LeatherScraps:8, Iron:8) - What the 4x4 costs to build, as Item:Amount pairs separated by commas (item prefab names).
+[*][b]Crafting Station[/b] (default Forge) - The station it must be built near: Workbench, Forge, Stonecutter, ArtisanTable, BlackForge, GaldrTable, Cauldron, MeadKetill, FoodPreparationTable, a modded station's prefab name, or None.
+[*][b]Horn Sound[/b] (default Built-in) - The 4x4's horn: Built-in, or Horn 1 to Horn 6 (recorded horns). Everyone hears the one the server has.
+[*][b]Fuel Item[/b] (default BlackCore) - What the 4x4 runs on (an item prefab name), or None to drive it without fuel.
+[*][b]Fuel Capacity[/b] (default 8) - How many of its fuel item the 4x4 holds when full (1 to 200).
+[*][b]Distance Per Fuel[/b] (default 1500) - How far the 4x4 goes on one of its fuel item while driven, in metres.
+[*][b]Refuel From Chest[/b] (default true) - The 4x4 tops its tank up by itself from its fuel item kept in its chest (never while the chest is open).
 [/list]
 
 [b]Glider[/b]

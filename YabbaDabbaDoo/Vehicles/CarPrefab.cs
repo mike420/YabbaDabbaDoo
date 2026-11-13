@@ -10,13 +10,14 @@ namespace YabbaDabbaDoo.Vehicles
 {
     /// <summary>
     /// Turns the bundle's mm_flintstone_car (a static piece: ZNetView, Piece, WearNTear, two Chair seats, mesh colliders) into a vehicle
-    /// and puts it in the hammer menu; mm_flintstone_car_single the same way, with one seat in the middle and settings of its own. Done on a
+    /// and puts it in the hammer menu; mm_flintstone_car_single the same way, with one seat in the middle, and mm_flintstone_4x4 (two seats, settings of its own). Done on a
     /// clone at load time, so the bundle stays a plain model you can keep editing in Unity.
     /// </summary>
     internal static class CarPrefab
     {
         internal const string PrefabName = "mm_flintstone_car";
         internal const string SinglePrefabName = "mm_flintstone_car_single";
+        internal const string FourByFourPrefabName = "mm_flintstone_4x4";
         private static Transform s_holder;
 
         /// <summary>What tells one car model from the other: the names of its parts, how many seats it has, and its settings.</summary>
@@ -24,7 +25,7 @@ namespace YabbaDabbaDoo.Vehicles
         {
             internal string PrefabName, Frame, WheelFront, WheelBack, Steering, FrontLights, RearLights;
             internal int Seats;
-            internal bool Single;
+            internal bool Single, FourByFour;
             internal VehicleSettings Settings;
         }
 
@@ -40,7 +41,16 @@ namespace YabbaDabbaDoo.Vehicles
             FrontLights = "car_front_lights", RearLights = "car_rear_lights", Seats = 1, Single = true, Settings = MainConfig.Single,
         };
 
+        private static Model FourByFour => new Model
+        {
+            PrefabName = FourByFourPrefabName, Frame = "car_frame_4x4", WheelFront = "car_wheel_front_4x4", WheelBack = "car_wheel_back_4x4", Steering = "car_steering_wheel_4x4",
+            FrontLights = "front_lights", RearLights = "rear_lights", Seats = 2, FourByFour = true, Settings = MainConfig.FourByFour,
+        };
+
         internal static void Register() => Register(TwoSeater, required: true);
+
+        /// <summary>The 4x4 (left out, with a warning, if the bundle has no such model).</summary>
+        internal static void RegisterFourByFour() => Register(FourByFour, required: false);
 
         /// <summary>The one-seat car (left out, with a warning, if the bundle has no such model).</summary>
         internal static void RegisterSingle() => Register(OneSeater, required: false);
@@ -103,6 +113,7 @@ namespace YabbaDabbaDoo.Vehicles
         {
             ApplyCost(PrefabName, MainConfig.Car);
             ApplyCost(SinglePrefabName, MainConfig.Single);
+            ApplyCost(FourByFourPrefabName, MainConfig.FourByFour);
             ApplyCost(BikePrefab.PrefabName, MainConfig.Bike);
         }
 
@@ -307,6 +318,7 @@ namespace YabbaDabbaDoo.Vehicles
             FlintstoneCar vehicle = car.AddComponent<FlintstoneCar>();
             vehicle.m_seats = passengerAttach != null ? new[] { driverAttach, passengerAttach } : new[] { driverAttach };
             vehicle.m_single = model.Single;
+            vehicle.m_fourByFour = model.FourByFour;
             vehicle.m_frontAxle = frontAxle;
             vehicle.m_backAxle = backAxle;
             vehicle.m_wheelRadius = (frontBounds.extents.y + frontBounds.extents.z + backBounds.extents.y + backBounds.extents.z) * 0.25f;

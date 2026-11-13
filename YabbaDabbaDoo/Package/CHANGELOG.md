@@ -12,6 +12,7 @@
     <ul>
       <li>New: the YabbaDoo Glider, a hang glider you craft at a workbench and wear on your back (cape slot). Run and press Space twice to lift off; W/S faster or slower, A/D turn, Space climb, left Ctrl dive. It holds its height when you let go, stalls when too slow and lands you when slow near the ground. Your hands hold its grips and your legs are raised, and other players see it.</li>
       <li>No fall damage while wearing the glider.</li>
+      <li>New: the YabbaDoo 4x4, a rugged two-seat car with a chest, the car's handbrake, horn and lights, and it drives on water and smashes trees and stone. It costs 30 Wood, 30 Stone, 8 Leather Scraps and 8 Iron at a forge, runs on Black Cores and has its own settings in a new 4x4 section.</li>
       <li>New: a Glider section in the settings: Cruise Speed, Top Speed, Cost and Crafting Station.</li>
       <li>If you log out while gliding you come back on the ground below, or on the nearest land if you were over the sea.</li>
       <li>Controller support for the vehicles and the glider: D-pad down is the horn, the left bumper with Y picks a vehicle up to move it, the game's rotate controls turn it, and the glider flies with the left stick, Jump to climb and a held Crouch to dive. The on-screen hints show controller buttons when you use one.</li>

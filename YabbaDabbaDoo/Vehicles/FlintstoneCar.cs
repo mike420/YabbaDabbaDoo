@@ -85,6 +85,7 @@ namespace YabbaDabbaDoo.Vehicles
         public string m_driveText = "$ydd_drive";
         public float m_hornPitch = 1f;   // its horn and reversing beep (the bike's are higher)
         public bool m_bike;              // the bike: its own speeds, and it never drives on water (in deep water it floats and stalls)
+        public bool m_fourByFour;        // the 4x4: a two-seat car with settings of its own
         public bool m_single;            // the one-seat car: its own settings (it never drives on water or smashes anything, as the bike)
         public bool m_wheelie;           // the jump key pulls a wheelie (the bike) instead of the handbrake (the car)
         public float m_wheelieMax = 35f; // degrees the front comes up
@@ -174,7 +175,7 @@ namespace YabbaDabbaDoo.Vehicles
 
         /// <summary>Its own driving and building settings: the car's, the one-seat car's or the bike's. A method rather than
         /// a property, so Jotunn does not follow it into the config file (and warn about its dictionaries) when it registers the pieces.</summary>
-        internal VehicleSettings GetSettings() => m_bike ? MainConfig.Bike : m_single ? MainConfig.Single : MainConfig.Car;
+        internal VehicleSettings GetSettings() => m_bike ? MainConfig.Bike : m_single ? MainConfig.Single : m_fourByFour ? MainConfig.FourByFour : MainConfig.Car;
 
         /// <summary>The item it runs on; null if it needs none (its Fuel Item setting is None, or names no item the game has).</summary>
         internal ItemDrop FuelItem => FuelPrefab(GetSettings().FuelItem?.Value);

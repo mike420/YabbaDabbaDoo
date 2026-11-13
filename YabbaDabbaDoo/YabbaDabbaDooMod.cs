@@ -125,6 +125,14 @@ namespace YabbaDabbaDoo
             }
             try
             {
+                CarPrefab.RegisterFourByFour();
+            }
+            catch (Exception ex)
+            {
+                Jotunn.Logger.LogError("Exception caught while adding the 4x4: " + ex);
+            }
+            try
+            {
                 BikePrefab.Register();
             }
             catch (Exception ex)
