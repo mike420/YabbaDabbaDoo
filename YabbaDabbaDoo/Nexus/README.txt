@@ -1,3 +1,5 @@
+[img]https://imgup.uk/i/RlDzGrHb.png[/img]
+
 [size=6][b]YabbaDabbaDoo[/b][/size]
 
 Build and drive a stone-age car or bike, or take to the air in a wearable hang glider! Stone rollers, a horn, headlights, a speedometer and a chest in the back. It smashes through trees and rocks, drives on water, and works with a controller.
@@ -69,7 +71,7 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 [*][b]Height[/b] (default 0) - Moves the speedometer up the screen, in pixels (-200 to 600).
 [/list]
 
-[img]https://imgup.uk/i/98w6fSde.png[/img] [b]Bike[/b]
+[img]https://imgup.uk/i/xBTrGAiU.png[/img] [b]Bike[/b]
 [list]
 [*][b]Cruise Speed[/b] (default 7) - The bike's speed holding W, in metres per second.
 [*][b]Full Speed[/b] (default 11) - The bike's speed holding Shift+W, in metres per second.
@@ -90,7 +92,7 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 [*][b]Distance Per Fuel[/b] (default 200) - How far the bike goes on one of its fuel item while driven, in metres.
 [/list]
 
-[img]https://imgup.uk/i/AdSVhiVH.png[/img] [b]Two Seat Car[/b]
+[img]https://imgup.uk/i/B3taaxN0.png[/img] [b]Two Seat Car[/b]
 [list]
 [*][b]Cruise Speed[/b] (default 8) - Speed holding W, in metres per second (a running player does about 7).
 [*][b]Full Speed[/b] (default 13) - Speed holding Shift+W, in metres per second.
@@ -116,7 +118,7 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 [*][b]Refuel From Chest[/b] (default true) - The car tops its tank up by itself from its fuel item kept in its chest (never while the chest is open).
 [/list]
 
-[img]https://imgup.uk/i/wuwrPmEg.png[/img] [b]Single Seat Car[/b]
+[img]https://imgup.uk/i/FOzGhltc.png[/img] [b]Single Seat Car[/b]
 [list]
 [*][b]Cruise Speed[/b] (default 8) - The one-seat car's speed holding W, in metres per second.
 [*][b]Full Speed[/b] (default 13) - The one-seat car's speed holding Shift+W, in metres per second.
@@ -139,7 +141,7 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 [*][b]Refuel From Chest[/b] (default true) - The one-seat car tops its tank up by itself from its fuel item kept in its chest (never while the chest is open).
 [/list]
 
-[b]4x4[/b]
+[img]https://imgup.uk/i/CRIiQC2t.png[/img] [b]4x4[/b]
 [list]
 [*][b]Cruise Speed[/b] (default 8) - Speed holding W, in metres per second (a running player does about 7).
 [*][b]Full Speed[/b] (default 13) - Speed holding Shift+W, in metres per second.
@@ -165,7 +167,7 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 [*][b]Refuel From Chest[/b] (default true) - The 4x4 tops its tank up by itself from its fuel item kept in its chest (never while the chest is open).
 [/list]
 
-[b]Glider[/b]
+[img]https://imgup.uk/i/HGz97MX7.png[/img] [b]Glider[/b]
 [list]
 [*][b]Cruise Speed[/b] (default 12) - How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server.
 [*][b]Top Speed[/b] (default 20) - The fastest it can go, holding W or diving, in metres per second. Synced from the server.
@@ -191,20 +193,24 @@ For Nexus downloads you will need to install manually.
 [size=5][b]Plugins Created by Magic Mike[/b][/size]
 
 [list]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/CoreWoodExtras]Corewood Extras[/url]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/CorewoodFortified]Corewood Fortified[/url]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/CorewoodAdditions]Corewood Additions[/url]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/MyDirtyHoe]My Dirty Hoe[/url]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/ChestPreview]Chest Preview[/url]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/YabbaDabbaDoo]Yabba Dabba Doo[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/AuroraBorealis]Aurora Borealis[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/BetterBuildMenu]Better Build Menu[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/BetterEquipSlots]Better Equip Slots[/url]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/ExtraInventorySlots]Extra Inventory Slots[/url]
-[*][url=https://valheim.hexium.gg/mods/MagicMike/VillagePlebs]Village Plebs[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/CorewoodAdditions]Corewood Additions[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/CoreWoodExtras]Corewood Extras[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/CorewoodFortified]Corewood Fortified[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/ChestPreview]Chest Preview[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/DestroyIt]Destroy It[/url]
 [*][url=https://valheim.hexium.gg/mods/MagicMike/EinherjarBodies]Einherjar Bodies[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/ExtraInventorySlots]Extra Inventory Slots[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/MyDirtyHoe]My Dirty Hoe[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/ValheimSkies]Valheim Skies[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/VanityWardrobe]Vanity Wardrobe[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/VillagePlebs]Village Plebs[/url]
+[*][url=https://valheim.hexium.gg/mods/MagicMike/YabbaDabbaDoo]YabbaDabbaDoo[/url]
 [/list]
 
 
 [size=5][b]Comments/Suggestions/Help[/b][/size]
 
-[url=https://www.nexusmods.com/valheim/mods/2806]Nexus[/url], [url=https://discord.gg/mnr36G6J4x]Discord[/url]
+[url=https://discord.gg/mnr36G6J4x]Discord[/url]
