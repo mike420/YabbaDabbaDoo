@@ -16,6 +16,7 @@ namespace YabbaDabbaDoo.Vehicles
     {
         internal const string PrefabName = "mm_flintstone_airship";
         private const float Wall = 0.2f;   // metres thick: the hull's sides, as colliders
+        private const float DefaultDraft = 0.3f;   // metres of the hull under the water afloat, if the model has no FloatCollider to say
 
         internal static void Register()
         {
@@ -47,6 +48,7 @@ namespace YabbaDabbaDoo.Vehicles
             });
 
             PieceAssets.Init();
+            UseGameWaterMask(airship);
             Piece placed = airship.GetComponent<Piece>();
             if (placed != null && buildWood != null)
             {
@@ -71,6 +73,48 @@ namespace YabbaDabbaDoo.Vehicles
                 chest.m_closeEffects = chestClose;
             }
             PieceManager.Instance.AddPiece(piece);
+        }
+
+        /// <summary>
+        /// The model's watermask (what keeps the sea out of the hull, afloat) given the game's own water-mask material, from one of its
+        /// ships: the bundle's has a plain one, which would show as a grey sheet across the deck. If no ship has one, it is hidden.
+        /// </summary>
+        private static void UseGameWaterMask(GameObject airship)
+        {
+            Renderer[] masks = airship.GetComponentsInChildren<Renderer>(true).Where(r => r.name.IndexOf("watermask", System.StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+            if (masks.Length == 0)
+            {
+                return;
+            }
+            Material material = null;
+            foreach (string ship in new[] { "Karve", "VikingShip", "Raft" })
+            {
+                GameObject prefab = PrefabManager.Instance.GetPrefab(ship);
+                // (its mask: by the shader it uses, or failing that by its name)
+                Renderer[] parts = prefab != null ? prefab.GetComponentsInChildren<Renderer>(true) : new Renderer[0];
+                Renderer mask = parts.FirstOrDefault(r => r.sharedMaterial != null && r.sharedMaterial.shader != null && r.sharedMaterial.shader.name.IndexOf("WaterMask", System.StringComparison.OrdinalIgnoreCase) >= 0)
+                    ?? parts.FirstOrDefault(r => r.name.IndexOf("watermask", System.StringComparison.OrdinalIgnoreCase) >= 0);
+                if (mask != null && mask.sharedMaterial != null)
+                {
+                    material = mask.sharedMaterial;
+                    break;
+                }
+            }
+            foreach (Renderer mask in masks)
+            {
+                if (material != null)
+                {
+                    mask.sharedMaterial = material;
+                }
+                else
+                {
+                    mask.enabled = false;
+                }
+            }
+            if (material == null)
+            {
+                Jotunn.Logger.LogWarning("[YabbaDabbaDoo] No ship's water mask found for the airship: its watermask is hidden (the sea may show inside the hull).");
+            }
         }
 
         /// <summary>
@@ -189,6 +233,13 @@ namespace YabbaDabbaDoo.Vehicles
                     box.center = mesh.bounds.center;
                     box.size = mesh.bounds.size;
                 }
+                // The game measures how near you are from the ladder's own position, which the model puts at the hull's middle (the
+                // ladder itself is out at the side): its reach is made long enough to count from the ladder, wherever that is
+                if (mesh != null)
+                {
+                    float offset = Vector3.Distance(ladder.transform.position, ladder.transform.TransformPoint(mesh.bounds.center));
+                    ladder.m_useDistance = Mathf.Max(ladder.m_useDistance, offset + 2.5f);
+                }
             }
 
             // The pilot's seat: the airship's own, in place of the Chair
@@ -235,6 +286,17 @@ namespace YabbaDabbaDoo.Vehicles
             vehicle.m_hullMin = hull.min;
             vehicle.m_hullMax = hull.max;
             vehicle.m_propeller = MakePropellerSpin(root);
+
+            // Its waterline, afloat: the middle of the FloatCollider (as on the game's ships), or a little up the hull if it has none. The
+            // box is only a measure: a trigger, as on the ships (solid, and wider than the hull, it would push people off the deck)
+            vehicle.m_waterline = hull.min.y + DefaultDraft;
+            Transform floatPart = Part(root, "FloatCollider");
+            BoxCollider floatBox = floatPart != null ? floatPart.GetComponent<BoxCollider>() : null;
+            if (floatBox != null)
+            {
+                floatBox.isTrigger = true;
+                vehicle.m_waterline = root.InverseTransformPoint(floatBox.transform.TransformPoint(floatBox.center)).y;
+            }
 
             // What solid parts are left on the default layer go on the vehicle layer, like the boxes
             foreach (Collider part in airship.GetComponentsInChildren<Collider>(true))

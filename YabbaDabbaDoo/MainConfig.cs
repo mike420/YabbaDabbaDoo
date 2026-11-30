@@ -25,6 +25,7 @@ namespace YabbaDabbaDoo
         public static ConfigEntry<bool> showControls;
         public static ConfigEntry<float> controlsTime;
         public static ConfigEntry<bool> bikeCameraLean;
+        public static ConfigEntry<bool> debugLogging;
         public static ConfigEntry<float> engineVolume;
         public static ConfigEntry<KeyboardShortcut> hornKey;
         public static ConfigEntry<float> hornVolume;
@@ -72,6 +73,7 @@ namespace YabbaDabbaDoo
             showControls = config.BindConfigInOrder("General Settings", "Show Controls", defaultValue: true, "Show the driving controls each time you take the driver's seat.", synced: false, sectionOrder: true, settingOrder: true);
             controlsTime = config.BindConfigInOrder("General Settings", "Controls Time", defaultValue: 12f, "How many seconds the driving controls stay on screen (the last two fading out). They go sooner if you get out or another message takes their place.", synced: false, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(4f, 60f));
             bikeCameraLean = config.BindConfigInOrder("General Settings", "Lean Camera On Bike", defaultValue: true, "On: with the game's camera tilt turned on, the camera leans with the bike in a turn. Off: it stays level while you ride the bike (the bike and rider still lean).", synced: false, sectionOrder: true, settingOrder: true);
+            debugLogging = config.BindConfigInOrder("General Settings", "Debug Logging", defaultValue: false, "On: each airship near you writes what this game knows of it (who runs it, where it is, how it is moving and turning) to the BepInEx log once a second. For tracking down problems; leave it off otherwise.", synced: false, sectionOrder: true, settingOrder: true);
 
             // The bike's: all of its own, in a section of its own
             Bike = new VehicleSettings { What = "bike", DefaultCost = DefaultBikeCost };

@@ -7,6 +7,8 @@ namespace YabbaDabbaDoo.Vehicles
     /// The airship: the captain's seat (the pilot's), passenger seats, a deck to stand on (climbed onto by its ladders), a chest. It stays level and only
     /// turns about its upright, so the deck never tips anyone off.
     ///
+    /// On the water it drives like a boat (W / S, S backing up once stopped, A / D), a little slower than it flies.
+    ///
     /// Controls, like the glider's: Space takes off (one press, from the ground or the water) and climbs, left ctrl comes down, W / S
     /// faster / slower (down to hovering still), A / D turn (in place too). With neither Space nor ctrl held it keeps its height.
     /// Coming down onto the ground (or the water) lands it. E gets the pilot out; with no one at the controls (or out of fuel) it
@@ -17,13 +19,16 @@ namespace YabbaDabbaDoo.Vehicles
     /// </summary>
     internal class FlintstoneAirship : MonoBehaviour, IDoodadController, IGauges
     {
-        internal const float Mass = 2000f;
+        internal const float Mass = 10000f;   // (heavy: what a player on the deck pushes on it, as the game makes them, moves it little)
 
         // Flight: the speeds, the climb and descent and the turn are the settings' (the Airship section); the rest, tuned by feel, are here
         private const float BrakeFactor = 1.6f;    // S slows it this much more strongly than W speeds it up
         // m/s each second the climb or descent builds up and eases off at: less than gravity's, so the deck never drops away from under
         // the people standing on it
         private const float VerticalRate = 4f;
+        private const float WaterSpeed = 0.6f;      // afloat, it goes this much of its speeds in the air (a boat, with its propeller in the air)
+        private const float WaterReverse = 0.3f;
+        private const float AfloatMargin = 0.3f;    // metres above its waterline it still counts as afloat (and settles back down)    // and backs up (S, once stopped) at this much of its cruise speed
         private const float Clearance = 1f;        // metres it keeps above the ground while holding its height (it rises over a hill)
         private const float TurnEase = 120f;       // degrees per second each second the turn builds up at
         private const float TakeoffLift = 4f;      // metres it rises to on its own at take-off
@@ -52,6 +57,7 @@ namespace YabbaDabbaDoo.Vehicles
         public Vector3 m_detachOffset = new Vector3(0f, 0.5f, 0f);
         public Vector3 m_hullMin, m_hullMax;   // the hull, in its own space: where it stands on the ground
         public Transform m_propeller;          // the propeller's own pivot, spun about its forward (null: the model has none)
+        public float m_waterline;              // the height in its own space the water comes up to, afloat (from the model's FloatCollider)
 
         private ZNetView m_nview;
         private Rigidbody m_body;
@@ -67,6 +73,13 @@ namespace YabbaDabbaDoo.Vehicles
         private bool m_flying;
         private float m_speed, m_vertical, m_turn, m_holdY, m_flyingFor;
         private bool m_holding, m_wasOwner;
+        // The velocity it means to have, kept by the owner and given to the body each step (afloat and in the air). Not read back from the
+        // body: a player moving on the deck pushes on it every step (the game does that to whatever a player stands on), and carried
+        // on from the body that push stays in it, the player feels the deck move and pushes back, and it shudders and turns
+        private Vector3 m_ownVelocity;
+        // Its heading, in degrees, kept by the owner the same way: the body is put to it (level) every step, and turned from there
+        private float m_yaw;
+        private float m_debugAt;
         private float m_seatCheckAt;
 
         // Fuel: what the owner has burnt and not yet written down, when the pilot was last told it is empty, the owner's next look
@@ -80,6 +93,7 @@ namespace YabbaDabbaDoo.Vehicles
         private Quaternion m_propellerRest;
         private float m_propellerAngle, m_propellerRate, m_movedSpeed;
         private Vector3 m_lastPos;
+        private AirshipSound m_sound;   // the propeller's (none in a game with no graphics: a dedicated server)
         private Container m_chest;
 
         internal static IEnumerable<FlintstoneAirship> All => s_all;
@@ -147,6 +161,10 @@ namespace YabbaDabbaDoo.Vehicles
             // so they are set square first, or turning would tip it
             m_body.inertiaTensorRotation = Quaternion.identity;
             m_body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            // And very hard to tip or turn by anything pushing on it (people on the deck, mostly): its turn is set every step anyway
+            Vector3 inertia = m_body.inertiaTensor;
+            m_body.inertiaTensor = new Vector3(Mathf.Max(inertia.x, 1f) * 1000f, Mathf.Max(inertia.y, 1f) * 100f, Mathf.Max(inertia.z, 1f) * 1000f);
+            m_yaw = Heading(transform.rotation);
             if (s_groundMask < 0)
             {
                 s_groundMask = LayerMask.GetMask("Default", "static_solid", "Default_small", "piece", "terrain");
@@ -154,6 +172,12 @@ namespace YabbaDabbaDoo.Vehicles
             s_all.Add(this);
             m_propellerRest = m_propeller != null ? m_propeller.localRotation : Quaternion.identity;
             m_lastPos = transform.position;
+            if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                // From the propeller, behind the captain; without one, from a little behind and above the captain's seat
+                Vector3 at = m_propeller != null ? m_propeller.position : m_seat.position - transform.forward * 1f + Vector3.up * 0.5f;
+                m_sound = new AirshipSound(transform, at);
+            }
         }
 
         /// <summary>
@@ -168,16 +192,22 @@ namespace YabbaDabbaDoo.Vehicles
                 return;
             }
             Vector3 pos = transform.position;
+            if (MainConfig.debugLogging.Value && Time.time >= m_debugAt)
+            {
+                m_debugAt = Time.time + 1f;
+                LogState();
+            }
             float moved = (pos - m_lastPos).magnitude / dt;
             m_lastPos = pos;
             m_movedSpeed = Mathf.Lerp(m_movedSpeed, Mathf.Min(moved, 60f), 1f - Mathf.Exp(-5f * dt));   // (smoothed: a jump of the synced position is not a burst)
-            if (m_propeller == null)
-            {
-                return;
-            }
             float wanted = Pilot != 0L && Fuelled ? PropellerIdle + PropellerPerSpeed * m_movedSpeed : 0f;
             m_propellerRate = Mathf.MoveTowards(m_propellerRate, wanted, PropellerEase * dt);
-            if (m_propellerRate <= 0f)
+
+            // Its sound, faster the faster it spins: from still (silent) to its spin at top speed (fastest), heard in full from its idle
+            float fastest = PropellerIdle + PropellerPerSpeed * TopSpeed;
+            m_sound?.Tick(m_propellerRate / fastest, PropellerIdle / fastest);
+
+            if (m_propeller == null || m_propellerRate <= 0f)
             {
                 return;
             }
@@ -185,9 +215,25 @@ namespace YabbaDabbaDoo.Vehicles
             m_propeller.localRotation = m_propellerRest * Quaternion.AngleAxis(m_propellerAngle, Vector3.forward);
         }
 
+        /// <summary>Debug Logging: what this game knows of it, once a second (to find what moves it).</summary>
+        private void LogState()
+        {
+            ZDO zdo = m_nview.GetZDO();
+            Vector3 euler = m_body.rotation.eulerAngles;
+            Player me = Player.m_localPlayer;
+            string onDeck = me != null && me.m_lastGroundBody == m_body ? " (you are standing on it)" : "";
+            Jotunn.Logger.LogInfo("[YabbaDabbaDoo] Airship " + zdo.m_uid + ": owner " + (m_nview.IsOwner() ? "this game" : zdo.GetOwner().ToString())
+                + ", pilot " + Pilot + ", flying " + zdo.GetBool(FlyingKey) + onDeck
+                + ", water " + WaterLevel(m_body.position).ToString("F3") + " (its waterline at " + (m_body.position.y + m_waterline).ToString("F3") + ")"
+                + ", position " + m_body.position.ToString("F3") + ", rotation " + euler.ToString("F3") + ", heading kept " + m_yaw.ToString("F3")
+                + ", velocity " + m_body.linearVelocity.ToString("F3") + " (kept " + m_ownVelocity.ToString("F3") + ")"
+                + ", spin " + m_body.angularVelocity.ToString("F4") + ", kinematic " + m_body.isKinematic + ", sleeping " + m_body.IsSleeping());
+        }
+
         private void OnDestroy()
         {
             s_all.Remove(this);
+            m_sound?.Dispose();
             Player me = Player.m_localPlayer;
             if (me != null && m_nview != null && m_nview.GetZDO() != null && (object)me.GetDoodadController() == this)
             {
@@ -568,6 +614,8 @@ namespace YabbaDabbaDoo.Vehicles
                 m_wasOwner = true;
                 m_speed = Mathf.Max(0f, Vector3.Dot(m_body.linearVelocity, transform.forward));
                 m_vertical = m_body.linearVelocity.y;
+                m_ownVelocity = m_body.linearVelocity;
+                m_yaw = Heading(m_body.rotation);
                 m_holding = false;
                 m_flyingFor = Grace;
             }
@@ -592,8 +640,7 @@ namespace YabbaDabbaDoo.Vehicles
                 ResetInput();
             }
 
-            KeepLevel();
-            float floor = FloorHeight();
+            float floor = FloorHeight(out float ground);
             float height = transform.position.y + m_hullMin.y - floor;
             if (!m_flying && piloted && m_up)
             {
@@ -605,31 +652,39 @@ namespace YabbaDabbaDoo.Vehicles
             }
             else
             {
-                Rest(dt, floor);
+                Rest(dt, ground, piloted);
             }
+            HoldHeading(dt);
         }
 
-        /// <summary>Upright, whatever tipped it (a knock, a slope it landed on): only its heading is kept.</summary>
-        private void KeepLevel()
+        /// <summary>
+        /// The owner's, every step: the body put level at its own heading, and given its turn for this step (the physics turns it that
+        /// far, carrying the people on the deck round with it), the heading then moved on by as much. Whatever tipped or turned it since
+        /// (a player's weight or push on the deck, a knock, a slope) is gone: not snapped back from a tipped pose, which would shake it,
+        /// and shift its heading a little each time.
+        /// </summary>
+        private void HoldHeading(float dt)
         {
-            // (the body's own pose: with interpolation on, the transform can be a step behind it)
-            Quaternion now = m_body.rotation;
-            if (Vector3.Angle(now * Vector3.up, Vector3.up) > 0.05f)
-            {
-                m_body.rotation = Quaternion.Euler(0f, now.eulerAngles.y, 0f);
-            }
-            Vector3 spin = m_body.angularVelocity;
-            if (spin.x != 0f || spin.z != 0f)
-            {
-                m_body.angularVelocity = new Vector3(0f, spin.y, 0f);
-            }
+            m_body.rotation = Quaternion.Euler(0f, m_yaw, 0f);
+            m_body.angularVelocity = Vector3.up * (m_turn * Mathf.Deg2Rad);
+            m_yaw = Mathf.Repeat(m_yaw + m_turn * dt, 360f);
+        }
+
+        /// <summary>Its nose, on the flat, from its kept heading (the transform can be a step behind with interpolation on).</summary>
+        private Vector3 Forward => Quaternion.Euler(0f, m_yaw, 0f) * Vector3.forward;
+
+        /// <summary>Which way it faces on the flat, in degrees (from its nose, not its Euler angles: those are off when it is tipped).</summary>
+        private static float Heading(Quaternion rotation)
+        {
+            Vector3 nose = rotation * Vector3.forward;
+            return nose.x * nose.x + nose.z * nose.z < 1e-6f ? rotation.eulerAngles.y : Mathf.Atan2(nose.x, nose.z) * Mathf.Rad2Deg;
         }
 
         private void TakeOff()
         {
             m_flying = true;
             m_flyingFor = 0f;
-            m_speed = 0f;
+            m_speed = Mathf.Max(0f, m_speed);   // (taking off from the water under way, it keeps going)
             m_vertical = 0f;
             m_holding = true;
             m_holdY = transform.position.y + TakeoffLift;
@@ -638,8 +693,7 @@ namespace YabbaDabbaDoo.Vehicles
 
         private void Land()
         {
-            m_flying = false;
-            m_speed = 0f;
+            m_flying = false;   // (its speed is kept: landing on the water under way, it sails on; on the ground it slows to a stop)
             m_vertical = 0f;
             m_turn = 0f;
             m_nview.GetZDO().Set(FlyingKey, false);
@@ -670,7 +724,7 @@ namespace YabbaDabbaDoo.Vehicles
             bool free = piloted && !m_up && !m_down;
             if (free && !m_holding)
             {
-                m_holdY = y + m_body.linearVelocity.y * 0.4f;   // (a little on, for the way it was still going)
+                m_holdY = y + m_ownVelocity.y * 0.4f;   // (a little on, for the way it was still going)
             }
             m_holding = free;
             if (free)
@@ -687,13 +741,13 @@ namespace YabbaDabbaDoo.Vehicles
             // Turning: A and D, at any speed (it turns in place, too)
             m_turn = Mathf.MoveTowards(m_turn, m_turnIn * MainConfig.Airship.TurnRate.Value, TurnEase * dt);
 
-            Vector3 velocity = transform.forward * m_speed + Vector3.up * m_vertical;
-            m_body.linearVelocity = Vector3.Lerp(m_body.linearVelocity, velocity, 1f - Mathf.Exp(-6f * dt));
+            Vector3 velocity = Forward * m_speed + Vector3.up * m_vertical;
+            m_ownVelocity = Vector3.Lerp(m_ownVelocity, velocity, 1f - Mathf.Exp(-6f * dt));
+            m_body.linearVelocity = m_ownVelocity;
             if (piloted)
             {
-                BurnFuel(m_body.linearVelocity.magnitude * dt);   // flying under power burns it, by the distance (hovering still burns none)
+                BurnFuel(m_ownVelocity.magnitude * dt);   // flying under power burns it, by the distance (hovering still burns none)
             }
-            m_body.angularVelocity = Vector3.up * (m_turn * Mathf.Deg2Rad);
 
             // Down: it was brought down (ctrl, or no one at the controls) onto the ground or the water
             if (m_flyingFor > Grace && (m_down || !piloted) && m_vertical <= 0f && height < LandHeight)
@@ -702,28 +756,71 @@ namespace YabbaDabbaDoo.Vehicles
             }
         }
 
-        /// <summary>On the ground, or afloat on the water: it settles, and stays where it is.</summary>
-        private void Rest(float dt, float floor)
+        /// <summary>
+        /// On the ground, or afloat on the water. On the ground it settles and stays where it is. Afloat it sits on the water, and with
+        /// someone at the controls it drives like a boat: W / S faster / slower (and S backs up, once stopped), A / D turn, a little
+        /// slower than it flies. Space takes off from there as from the ground.
+        /// </summary>
+        private void Rest(float dt, float ground, bool piloted)
         {
             float water = WaterLevel(transform.position);
-            float bottom = transform.position.y + m_hullMin.y;
-            bool afloat = bottom < water + 0.05f && water >= floor;
-            Vector3 v = m_body.linearVelocity;
+            float line = transform.position.y + m_waterline;   // (where the water should come up to on the hull)
+            // Afloat: at (or a little above: a wave's trough passing under it) its waterline, where the water is deep enough to float it.
+            // Shallower than it sits, it rests on the bottom instead: held up there to its waterline, it would be pushed into the ground
+            // and back every step, and shake and turn.
+            bool deep = water - ground >= m_waterline - m_hullMin.y + 0.05f;
+            bool afloat = deep && line < water + AfloatMargin;
+            Vector3 v = afloat ? m_ownVelocity : m_body.linearVelocity;   // (on the ground: the body's own, gravity and the ground in it)
             if (afloat)
             {
                 m_body.AddForce(-Physics.gravity, ForceMode.Acceleration);
-                v.y = Mathf.Lerp(v.y, (water - bottom) * 2f, 1f - Mathf.Exp(-4f * dt));   // (it bobs up to sit on the water)
+                v.y = Mathf.Lerp(v.y, (water - line) * 2f, 1f - Mathf.Exp(-4f * dt));   // (it settles with the water at its waterline, and bobs)
             }
-            v.x *= Mathf.Exp(-2f * dt);
-            v.z *= Mathf.Exp(-2f * dt);
+            if (afloat && piloted)
+            {
+                VehicleSettings settings = MainConfig.Airship;
+                float cruise = settings.CruiseSpeed.Value * WaterSpeed, topSpeed = Mathf.Max(settings.CruiseSpeed.Value, settings.RunSpeed.Value) * WaterSpeed;
+                float accelerate = settings.Acceleration.Value;
+                if (m_throttle > 0.1f)
+                {
+                    m_speed = Mathf.MoveTowards(m_speed, (m_run ? topSpeed : cruise) * m_throttle, accelerate * (m_speed < 0f ? BrakeFactor : 1f) * dt);
+                }
+                else if (m_throttle < -0.1f)
+                {
+                    // Slowing down, then (once stopped) backing up
+                    float back = -settings.CruiseSpeed.Value * WaterReverse * -m_throttle;
+                    m_speed = Mathf.MoveTowards(m_speed, back, accelerate * (m_speed > 0f ? BrakeFactor : 1f) * dt);
+                }
+                m_speed = Mathf.Clamp(m_speed, -settings.CruiseSpeed.Value * WaterReverse, topSpeed);
+                m_turn = Mathf.MoveTowards(m_turn, m_turnIn * settings.TurnRate.Value, TurnEase * dt);
+
+                Vector3 flat = Forward * m_speed;
+                float follow = 1f - Mathf.Exp(-3f * dt);   // (a boat: it takes a moment to answer)
+                v.x = Mathf.Lerp(v.x, flat.x, follow);
+                v.z = Mathf.Lerp(v.z, flat.z, follow);
+                m_ownVelocity = v;
+                m_body.linearVelocity = v;
+                BurnFuel(new Vector2(v.x, v.z).magnitude * dt);   // driving under power burns it, by the distance
+                return;
+            }
+            // Parked (or no one at the controls): it slows to a stop where it is, and nothing turns it (a player walking on the deck pushes
+            // on it, as the game does on what it stands on: that is taken out at once, not left to turn it)
+            m_speed = Mathf.MoveTowards(m_speed, 0f, MainConfig.Airship.Acceleration.Value * BrakeFactor * dt);
+            m_turn = 0f;
+            float settle = Mathf.Exp((afloat ? -6f : -2f) * dt);
+            v.x *= settle;
+            v.z *= settle;
+            m_ownVelocity = v;
             m_body.linearVelocity = v;
-            m_body.angularVelocity *= Mathf.Exp(-4f * dt);
         }
 
         /// <summary>The height under the hull: the ground or what is built there, or the water if that is higher.</summary>
-        private float FloorHeight() => FloorHeight(transform.TransformPoint(new Vector3((m_hullMin.x + m_hullMax.x) * 0.5f, m_hullMin.y + 0.5f, (m_hullMin.z + m_hullMax.z) * 0.5f)));
+        private float FloorHeight(out float ground) => FloorHeight(transform.TransformPoint(new Vector3((m_hullMin.x + m_hullMax.x) * 0.5f, m_hullMin.y + 0.5f, (m_hullMin.z + m_hullMax.z) * 0.5f)), out ground);
 
-        private float FloorHeight(Vector3 centre)
+        private float FloorHeight(Vector3 centre) => FloorHeight(centre, out _);
+
+        /// <summary>The height under the hull: the ground (or what is built there; also given alone), or the water if that is higher.</summary>
+        private float FloorHeight(Vector3 centre, out float ground)
         {
             float floor = -10000f;
             int count = Physics.RaycastNonAlloc(centre, Vector3.down, s_hits, 1000f, s_groundMask, QueryTriggerInteraction.Ignore);
@@ -734,17 +831,24 @@ namespace YabbaDabbaDoo.Vehicles
                     floor = s_hits[i].point.y;
                 }
             }
+            ground = floor;
             return Mathf.Max(floor, WaterLevel(centre));
         }
 
         /// <summary>
-        /// The water's surface here: the game's water (found only from close to it), or the sea's level, which the sea, lakes and rivers
-        /// all sit at (high above the sea, the game's own lookup finds none, and it would come down to the sea bed).
+        /// The water's surface here, waves and all (the troughs below the sea's level too). The game only finds water from a point in its
+        /// water volume, so it is asked from just under the sea's level here (the waves depend on where on the flat, not how high): from
+        /// the hull, high above the sea it would find none. Where there is no water at all, the sea's level.
         /// </summary>
         private float WaterLevel(Vector3 at)
         {
-            float sea = ZoneSystem.instance != null ? ZoneSystem.instance.m_waterLevel : -10000f;
-            return Mathf.Max(Floating.GetWaterLevel(at, ref m_water), sea);
+            if (ZoneSystem.instance == null)
+            {
+                return Floating.GetWaterLevel(at, ref m_water);
+            }
+            float sea = ZoneSystem.instance.m_waterLevel;
+            float water = Floating.GetWaterLevel(new Vector3(at.x, sea - 1f, at.z), ref m_water);
+            return water > -10000f ? water : sea;
         }
     }
 

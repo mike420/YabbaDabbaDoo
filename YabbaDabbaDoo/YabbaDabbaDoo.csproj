@@ -50,6 +50,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\flintstones" />
+    <EmbeddedResource Include="Assets\Sounds\helicopter-rotor.ogg" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -60,6 +61,7 @@
     <Compile Include="VehicleSettings.cs" />
     <Compile Include="PieceAssets.cs" />
     <Compile Include="Vehicles\AirshipPrefab.cs" />
+    <Compile Include="Vehicles\AirshipSound.cs" />
     <Compile Include="Vehicles\BikePrefab.cs" />
     <Compile Include="Vehicles\FlintstoneAirship.cs" />
     <Compile Include="Vehicles\IGauges.cs" />

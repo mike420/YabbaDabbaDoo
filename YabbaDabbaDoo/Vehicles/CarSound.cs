@@ -76,6 +76,13 @@ namespace YabbaDabbaDoo.Vehicles
             s.minDistance = 4f;
             s.maxDistance = 45f;
             s.dopplerLevel = 0.3f;
+            UseGameMixer(s);
+            return s;
+        }
+
+        /// <summary>The game's sound effects mixer (its volume setting applies), found from any of its own sounds; tried a few times only.</summary>
+        internal static void UseGameMixer(AudioSource s)
+        {
             if (s_mixer == null && s_mixerTries++ < 20)
             {
                 foreach (AudioSource like in Resources.FindObjectsOfTypeAll<AudioSource>())
@@ -91,7 +98,6 @@ namespace YabbaDabbaDoo.Vehicles
             {
                 s.outputAudioMixerGroup = s_mixer;
             }
-            return s;
         }
 
         /// <summary>

@@ -47,6 +47,7 @@ namespace YabbaDabbaDoo
             }
 
             Translations.Load(this);
+            AirshipSound.Load(this);   // (the airship's propeller sound: read from the mod, a moment after it starts)
 
             if (!LoadAssetBundles())
             {
