@@ -75,6 +75,9 @@ namespace YabbaDabbaDoo.Vehicles
         public Vector3 m_bodyMin, m_bodyMax;   // the whole car (frame and rollers), in its own space: what it smashes through is just ahead
         public Renderer[] m_headLenses, m_tailLenses;
         public GameObject m_headSwitch, m_tailSwitch;   // the model's own lights: everything under each switches on and off together
+        public Light[] m_headSpots;   // the headlights' spot lights: their range and beam from the settings (Headlight Range, Headlight Spot Angle)
+        private float m_spotRange = -1f, m_spotAngle = -1f;   // what they were last given
+        private float[] m_spotInner;   // each one's own bright core, as the model has it (narrowed to fit a narrower beam, from this each time)
         public Color m_headGlow = new Color(1f, 0.93f, 0.75f) * 2.2f, m_tailGlow = new Color(1f, 0.1f, 0.05f);
         public float m_mass = Mass;
         public float m_steeringTurn = SteeringWheelTurn;   // degrees the steering wheel (or the handlebars) turn at full lock
@@ -1635,6 +1638,7 @@ namespace YabbaDabbaDoo.Vehicles
             {
                 return;
             }
+            ApplyHeadlightBeam();
             bool driven = SeatUser(DriverSeat) != 0L;
             bool dark = !EnvMan.IsDaylight() || (Player.m_localPlayer != null && Player.m_localPlayer.InInterior());
             bool braking = driven && m_nview.GetZDO().GetBool(BrakeKey, false);
@@ -1687,6 +1691,41 @@ namespace YabbaDabbaDoo.Vehicles
             }
             Glow(m_headLenses, on ? 1f : 0f, m_headGlow);
             Glow(m_tailLenses, driven ? (braking ? 3f : (dark ? 1f : 0.35f)) : 0f, m_tailGlow);
+        }
+
+        /// <summary>The headlights' spot lights given the range and beam angle from the settings, whenever those change.</summary>
+        private void ApplyHeadlightBeam()
+        {
+            VehicleSettings settings = GetSettings();
+            if (m_headSpots == null || settings.HeadlightRange == null || settings.HeadlightAngle == null)
+            {
+                return;
+            }
+            float range = settings.HeadlightRange.Value, angle = settings.HeadlightAngle.Value;
+            if (range == m_spotRange && angle == m_spotAngle)
+            {
+                return;
+            }
+            m_spotRange = range;
+            m_spotAngle = angle;
+            if (m_spotInner == null)
+            {
+                m_spotInner = new float[m_headSpots.Length];
+                for (int i = 0; i < m_headSpots.Length; i++)
+                {
+                    m_spotInner[i] = m_headSpots[i] != null ? m_headSpots[i].innerSpotAngle : 0f;
+                }
+            }
+            for (int i = 0; i < m_headSpots.Length; i++)
+            {
+                Light spot = m_headSpots[i];
+                if (spot != null)
+                {
+                    spot.range = range;
+                    spot.spotAngle = angle;
+                    spot.innerSpotAngle = Mathf.Min(m_spotInner[i], angle);   // (the bright core never wider than the beam)
+                }
+            }
         }
 
         private static readonly List<Material> s_lensMaterials = new List<Material>();

@@ -89,6 +89,8 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 [*][b]Cost[/b] (default Wood:8, Stone:10, Iron:2) - What the bike costs to build, as Item:Amount pairs separated by commas (item prefab names).
 [*][b]Crafting Station[/b] (default Stonecutter) - The station the bike must be built near, by the same names as the car's, or None.
 [*][b]Horn Sound[/b] (default Built-in) - The bike's horn: Built-in, or Horn 1 to Horn 6 (recorded horns). Everyone hears the one the server has.
+[*][b]Headlight Range[/b] (default 30) - How far the bike's headlights reach, in metres (5 to 100). Synced from the server.
+[*][b]Headlight Spot Angle[/b] (default 30) - How wide the bike's headlight beams are, in degrees (10 to 120). Synced from the server.
 [*][b]Fuel Item[/b] (default Resin) - What the bike runs on (an item prefab name), or None to drive it without fuel.
 [*][b]Fuel Capacity[/b] (default 20) - How many of its fuel item the bike holds when full (1 to 200).
 [*][b]Distance Per Fuel[/b] (default 200) - How far the bike goes on one of its fuel item while driven, in metres.
@@ -114,6 +116,8 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 [*][b]Cost[/b] (default Wood:20, Stone:20, LeatherScraps:6, Iron:4) - What the car costs to build, as Item:Amount pairs separated by commas (item prefab names).
 [*][b]Crafting Station[/b] (default Forge) - The station it must be built near: Workbench, Forge, Stonecutter, ArtisanTable, BlackForge, GaldrTable, Cauldron, MeadKetill, FoodPreparationTable, a modded station's prefab name, or None.
 [*][b]Horn Sound[/b] (default Built-in) - The car's horn: Built-in, or Horn 1 to Horn 6 (recorded horns). Everyone hears the one the server has.
+[*][b]Headlight Range[/b] (default 30) - How far the car's headlights reach, in metres (5 to 100). Synced from the server.
+[*][b]Headlight Spot Angle[/b] (default 30) - How wide the car's headlight beams are, in degrees (10 to 120). Synced from the server.
 [*][b]Fuel Item[/b] (default BlackCore) - What the car runs on (an item prefab name), or None to drive it without fuel.
 [*][b]Fuel Capacity[/b] (default 5) - How many of its fuel item the car holds when full (1 to 200).
 [*][b]Distance Per Fuel[/b] (default 1500) - How far the car goes on one of its fuel item while driven, in metres.
@@ -140,6 +144,8 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 [*][b]Cost[/b] (default Wood:14, Stone:14, LeatherScraps:4, Iron:3) - What the one-seat car costs to build, as Item:Amount pairs separated by commas (item prefab names).
 [*][b]Crafting Station[/b] (default Forge) - The station the one-seat car must be built near, by the same names as the car's, or None.
 [*][b]Horn Sound[/b] (default Built-in) - The one-seat car's horn: Built-in, or Horn 1 to Horn 6 (recorded horns). Everyone hears the one the server has.
+[*][b]Headlight Range[/b] (default 30) - How far the one-seat car's headlights reach, in metres (5 to 100). Synced from the server.
+[*][b]Headlight Spot Angle[/b] (default 30) - How wide the one-seat car's headlight beams are, in degrees (10 to 120). Synced from the server.
 [*][b]Fuel Item[/b] (default SurtlingCore) - What the one-seat car runs on (an item prefab name), or None to drive it without fuel.
 [*][b]Fuel Capacity[/b] (default 10) - How many of its fuel item the one-seat car holds when full (1 to 200).
 [*][b]Distance Per Fuel[/b] (default 500) - How far the one-seat car goes on one of its fuel item while driven, in metres.
@@ -169,6 +175,8 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 [*][b]Cost[/b] (default Wood:30, Stone:30, LeatherScraps:8, Iron:8) - What the 4x4 costs to build, as Item:Amount pairs separated by commas (item prefab names).
 [*][b]Crafting Station[/b] (default Forge) - The station it must be built near: Workbench, Forge, Stonecutter, ArtisanTable, BlackForge, GaldrTable, Cauldron, MeadKetill, FoodPreparationTable, a modded station's prefab name, or None.
 [*][b]Horn Sound[/b] (default Built-in) - The 4x4's horn: Built-in, or Horn 1 to Horn 6 (recorded horns). Everyone hears the one the server has.
+[*][b]Headlight Range[/b] (default 30) - How far the 4x4's headlights reach, in metres (5 to 100). Synced from the server.
+[*][b]Headlight Spot Angle[/b] (default 30) - How wide the 4x4's headlight beams are, in degrees (10 to 120). Synced from the server.
 [*][b]Fuel Item[/b] (default BlackCore) - What the 4x4 runs on (an item prefab name), or None to drive it without fuel.
 [*][b]Fuel Capacity[/b] (default 8) - How many of its fuel item the 4x4 holds when full (1 to 200).
 [*][b]Distance Per Fuel[/b] (default 1500) - How far the 4x4 goes on one of its fuel item while driven, in metres.

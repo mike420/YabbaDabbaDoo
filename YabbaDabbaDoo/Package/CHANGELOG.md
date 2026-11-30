@@ -13,6 +13,7 @@
       <li>New: the cars pick up what drops from the trees, logs, stumps and stone they smash and the creatures they run over, straight into their chest. Anything that doesn't fit stays on the ground. Each car's Collect Smashed Drops setting turns it off (synced from the server).</li>
       <li>New: map pins for every vehicle, with its own icon and name. On a server you see the ones you have been near, where you last saw them. Each kind can be turned off, or shown only for the ones you built, in the new Map Pins section. The server can turn them off for everyone with Allow Map Pins.</li>
       <li>New: Chest Width and Chest Height settings for each car's chest (by default 6x4 on the two-seat car and the 4x4, 6x2 on the one-seat car). Shrinking a chest loses nothing: items move to free slots, and the chest keeps extra rows while it needs them.</li>
+      <li>New: Headlight Range and Headlight Spot Angle settings for each vehicle (30 metres and 30 degrees by default, as before; synced from the server).</li>
     </ul>
     </td>
   </tr>

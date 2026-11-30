@@ -384,6 +384,7 @@ namespace YabbaDabbaDoo.Vehicles
             car.m_headSwitch = frontOn.gameObject;
             car.m_tailSwitch = rearOn.gameObject;
             car.m_headLights = new Light[0];
+            car.m_headSpots = frontOn.GetComponentsInChildren<Light>(true).Where(light => light.type == LightType.Spot).ToArray();   // (the beams; the glow beside them stays)
             car.m_tailLights = rearOn.GetComponentsInChildren<Light>(true);   // (brighter while it brakes)
             car.m_headLenses = front.GetComponents<Renderer>();
             car.m_tailLenses = rear.GetComponents<Renderer>();
@@ -462,6 +463,7 @@ namespace YabbaDabbaDoo.Vehicles
                 car.m_tailLenses[i] = Lens(root, PrimitiveType.Cube, "lens_tail" + suffix, tail, new Vector3(0.14f, 0.06f, 0.035f), tailGlass);
                 car.m_tailLights[i] = Lamp(root, "taillight" + suffix, tail - Vector3.forward * 0.06f, Vector3.back, LightType.Point, 3.5f, 0f, 0.5f, red);
             }
+            car.m_headSpots = car.m_headLights;   // (their range and beam from the settings too)
         }
 
         private static Renderer Lens(Transform root, PrimitiveType shape, string name, Vector3 at, Vector3 size, Material material)

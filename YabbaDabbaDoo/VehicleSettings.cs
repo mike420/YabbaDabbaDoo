@@ -27,5 +27,6 @@ namespace YabbaDabbaDoo
         internal ConfigEntry<bool> RefuelFromChest;   // the cars: it tops its tank up from its own chest (the bike has no chest)
         internal ConfigEntry<bool> CollectDrops;   // the cars: what they smash or run over is picked up into their chest (see SmashCollector)
         internal ConfigEntry<int> ChestWidth, ChestHeight;   // the cars: their chest's size in slots (see ChestSize)
+        internal ConfigEntry<float> HeadlightRange, HeadlightAngle;   // the headlights' spot lights: how far they reach, how wide their beam
     }
 }
