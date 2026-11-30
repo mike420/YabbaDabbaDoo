@@ -41,9 +41,10 @@ namespace YabbaDabbaDoo.Vehicles
         private const string RpcClaim = "ydd_AirClaim";
         private const string RpcClaimed = "ydd_AirClaimed";
         private const string RpcRelease = "ydd_AirRelease";
-        private const string PilotKey = "ydd_pilot";
-        private const string FlyingKey = "ydd_flying";
-        private const string FuelKey = "ydd_fuel";          // how much fuel is in it, in items (a float: it burns a little at a time)
+        // Its values in its ZDO, by their names' hashes (worked out once, as the car's: Pilot and the fuel are read every frame by every game)
+        private static readonly int PilotKey = "ydd_pilot".GetStableHashCode();
+        private static readonly int FlyingKey = "ydd_flying".GetStableHashCode();
+        private static readonly int FuelKey = "ydd_fuel".GetStableHashCode();          // how much fuel is in it, in items (a float: it burns a little at a time)
         private const string RpcAddFuel = "ydd_AirAddFuel";
 
         private static readonly List<FlintstoneAirship> s_all = new List<FlintstoneAirship>();
@@ -79,7 +80,6 @@ namespace YabbaDabbaDoo.Vehicles
         private Vector3 m_ownVelocity;
         // Its heading, in degrees, kept by the owner the same way: the body is put to it (level) every step, and turned from there
         private float m_yaw;
-        private float m_debugAt;
         private float m_seatCheckAt;
 
         // Fuel: what the owner has burnt and not yet written down, when the pilot was last told it is empty, the owner's next look
@@ -192,11 +192,6 @@ namespace YabbaDabbaDoo.Vehicles
                 return;
             }
             Vector3 pos = transform.position;
-            if (MainConfig.debugLogging.Value && Time.time >= m_debugAt)
-            {
-                m_debugAt = Time.time + 1f;
-                LogState();
-            }
             float moved = (pos - m_lastPos).magnitude / dt;
             m_lastPos = pos;
             m_movedSpeed = Mathf.Lerp(m_movedSpeed, Mathf.Min(moved, 60f), 1f - Mathf.Exp(-5f * dt));   // (smoothed: a jump of the synced position is not a burst)
@@ -213,21 +208,6 @@ namespace YabbaDabbaDoo.Vehicles
             }
             m_propellerAngle = Mathf.Repeat(m_propellerAngle + m_propellerRate * dt, 360f);
             m_propeller.localRotation = m_propellerRest * Quaternion.AngleAxis(m_propellerAngle, Vector3.forward);
-        }
-
-        /// <summary>Debug Logging: what this game knows of it, once a second (to find what moves it).</summary>
-        private void LogState()
-        {
-            ZDO zdo = m_nview.GetZDO();
-            Vector3 euler = m_body.rotation.eulerAngles;
-            Player me = Player.m_localPlayer;
-            string onDeck = me != null && me.m_lastGroundBody == m_body ? " (you are standing on it)" : "";
-            Jotunn.Logger.LogInfo("[YabbaDabbaDoo] Airship " + zdo.m_uid + ": owner " + (m_nview.IsOwner() ? "this game" : zdo.GetOwner().ToString())
-                + ", pilot " + Pilot + ", flying " + zdo.GetBool(FlyingKey) + onDeck
-                + ", water " + WaterLevel(m_body.position).ToString("F3") + " (its waterline at " + (m_body.position.y + m_waterline).ToString("F3") + ")"
-                + ", position " + m_body.position.ToString("F3") + ", rotation " + euler.ToString("F3") + ", heading kept " + m_yaw.ToString("F3")
-                + ", velocity " + m_body.linearVelocity.ToString("F3") + " (kept " + m_ownVelocity.ToString("F3") + ")"
-                + ", spin " + m_body.angularVelocity.ToString("F4") + ", kinematic " + m_body.isKinematic + ", sleeping " + m_body.IsSleeping());
         }
 
         private void OnDestroy()
@@ -311,7 +291,9 @@ namespace YabbaDabbaDoo.Vehicles
                 return;
             }
             long current = Pilot;
-            if (current != 0L && current != userId && PilotHere(current))
+            // (nor while someone has its chest open: it hands the airship, and the chest with it, to the pilot, and the chest would shut
+            // on them mid-move)
+            if (current != 0L && current != userId && PilotHere(current) || ChestOpen())
             {
                 m_nview.InvokeRPC(sender, RpcClaimed, false);
                 return;
@@ -349,22 +331,14 @@ namespace YabbaDabbaDoo.Vehicles
             ResetInput();
         }
 
-        /// <summary>That player is still in the world, near the airship (not logged out or gone).</summary>
-        private bool PilotHere(long userId)
-        {
-            if (ZNet.instance == null)
-            {
-                return false;
-            }
-            foreach (ZDO zdo in ZNet.instance.GetAllCharacterZDOS())
-            {
-                if (zdo.m_uid.UserID == userId)
-                {
-                    return Vector3.Distance(zdo.GetPosition(), transform.position) < 20f;
-                }
-            }
-            return false;
-        }
+        /// <summary>That player is still in the world, near the airship (not logged out or gone): see FlintstoneCar.PlayerNear.</summary>
+        private bool PilotHere(long userId) => FlintstoneCar.PlayerNear(userId, transform.position, 20f);
+
+        /// <summary>
+        /// Someone has its chest open: asked in the owner's game (where the seats are claimed), which is always theirs, as opening a chest
+        /// hands it to whoever opens it. (Not the saved "in use", which a game that quit with the chest open can leave behind.)
+        /// </summary>
+        private bool ChestOpen() => m_chest != null && m_chest.IsInUse();
 
         /// <summary>
         /// Just after a player got up from one of its seats (the pilot's or a passenger's): the game would stand them where they sat,

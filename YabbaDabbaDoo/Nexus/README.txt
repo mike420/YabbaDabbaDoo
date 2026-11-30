@@ -64,7 +64,6 @@ The Bike, Two Seat Car, Single Seat Car, 4x4, Glider and Airship settings and Al
 [*][b]Show Controls[/b] (default true) - Show the driving controls each time you take the driver's seat.
 [*][b]Controls Time[/b] (default 12) - How many seconds the driving controls stay on screen (4 to 60).
 [*][b]Lean Camera On Bike[/b] (default true) - With the game's camera tilt on, the camera leans with the bike in a turn. Off: it stays level (the bike and rider still lean).
-[*][b]Debug Logging[/b] (default false) - Writes each nearby airship's state to the BepInEx log once a second, for tracking down problems. Leave it off otherwise.
 [/list]
 
 [b]Speedometer[/b]

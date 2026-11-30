@@ -35,15 +35,18 @@ namespace YabbaDabbaDoo.Vehicles
         private const string RpcRight = "ydd_Right";
         private const string RpcHorn = "ydd_Horn";
         private const string RpcMoved = "ydd_Moved";
-        private static readonly string[] SeatKeys = { "ydd_driver", "ydd_passenger" };
-        private const string SteerKey = "ydd_steer";
-        private const string BrakeKey = "ydd_brake";
-        private const string HandbrakeKey = "ydd_handbrake";
-        private const string FuelKey = "ydd_fuel";          // how much fuel is in it, in items (a float: it burns a little at a time)
+        // Its values in its ZDO, by their names' hashes (worked out once: the names are hashed on every read and write otherwise, and some
+        // are read every frame by every game). The same keys as by name, so what is saved is unchanged.
+        private static readonly int[] SeatKeys = { "ydd_driver".GetStableHashCode(), "ydd_passenger".GetStableHashCode() };
+        private static readonly int SteerKey = "ydd_steer".GetStableHashCode();
+        private static readonly int BrakeKey = "ydd_brake".GetStableHashCode();
+        private static readonly int HandbrakeKey = "ydd_handbrake".GetStableHashCode();
+        private static readonly int FuelKey = "ydd_fuel".GetStableHashCode();          // how much fuel is in it, in items (a float: it burns a little at a time)
         private const string RpcAddFuel = "ydd_AddFuel";
         private static readonly int EmissionId = Shader.PropertyToID("_EmissionColor");
 
         private static readonly List<FlintstoneCar> s_all = new List<FlintstoneCar>();
+        private static readonly List<int> s_expired = new List<int>();   // (the smashed things it no longer needs to remember)
         private static int s_groundMask = -1;
         private static readonly RaycastHit[] s_hits = new RaycastHit[16];
         private static readonly Collider[] s_smashHits = new Collider[64];
@@ -408,7 +411,9 @@ namespace YabbaDabbaDoo.Vehicles
             long current = SeatUser(seat);
             bool free = current == 0L || current == userId || !m_seatValid[seat];
             bool alreadyInOther = SeatCount > 1 && SeatUser(1 - seat) == userId && m_seatValid[1 - seat];
-            if (!free || alreadyInOther)
+            // (nor the driver's seat while someone has the chest open: it hands the car, and the chest with it, to the driver, and the
+            // chest would shut on them mid-move)
+            if (!free || alreadyInOther || seat == DriverSeat && ChestOpen())
             {
                 m_nview.InvokeRPC(sender, RpcClaimed, seat, false);
                 return;
@@ -643,26 +648,37 @@ namespace YabbaDabbaDoo.Vehicles
             }
         }
 
+        /// <summary>
+        /// That player (by the user id their character's ZDO has) is in this game and within range of there. From the players this game has
+        /// loaded, which are all those anywhere near it: on a dedicated server a client's own connections are the server's only, so the
+        /// game's list of characters (ZNet.GetAllCharacterZDOS) lacks every other client, and a passenger would be taken for gone.
+        /// </summary>
+        internal static bool PlayerNear(long userId, Vector3 at, float range)
+        {
+            foreach (Player player in Player.GetAllPlayers())
+            {
+                if (player != null && player.GetZDOID().UserID == userId)
+                {
+                    return (player.transform.position - at).sqrMagnitude < range * range;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Someone has its chest open: asked in the owner's game (where the seats are claimed), which is always theirs, as opening a chest
+        /// hands it to whoever opens it. (Not the saved "in use", which a game that quit with the chest open can leave behind.)
+        /// </summary>
+        private bool ChestOpen() => m_chest != null && m_chest.IsInUse();
+
         /// <summary>The owner's game: the people in the seats are players still near the car (not logged out or gone).</summary>
         private void CheckSeats()
         {
             for (int seat = 0; seat < SeatCount; seat++)
             {
                 long id = SeatUser(seat);
-                m_seatValid[seat] = false;
-                if (id == 0L || ZNet.instance == null)
-                {
-                    continue;
-                }
-                foreach (ZDO zdo in ZNet.instance.GetAllCharacterZDOS())
-                {
-                    if (zdo.m_uid.UserID == id)
-                    {
-                        m_seatValid[seat] = Vector3.Distance(zdo.GetPosition(), transform.position) < 15f;
-                        break;
-                    }
-                }
-                if (!m_seatValid[seat])
+                m_seatValid[seat] = id != 0L && PlayerNear(id, transform.position, 15f);
+                if (id != 0L && !m_seatValid[seat])
                 {
                     m_nview.GetZDO().Set(SeatKeys[seat], 0L);   // gone: the seat is free again
                 }
@@ -1258,18 +1274,19 @@ namespace YabbaDabbaDoo.Vehicles
             }
             if (m_smashed.Count > 64)
             {
-                List<int> old = new List<int>();
+                s_expired.Clear();   // (one list for all of them: this runs every look while it remembers many)
                 foreach (KeyValuePair<int, float> entry in m_smashed)
                 {
                     if (Time.time > entry.Value)
                     {
-                        old.Add(entry.Key);
+                        s_expired.Add(entry.Key);
                     }
                 }
-                foreach (int gone in old)
+                foreach (int gone in s_expired)
                 {
                     m_smashed.Remove(gone);
                 }
+                s_expired.Clear();
             }
         }
 

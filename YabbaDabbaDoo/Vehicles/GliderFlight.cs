@@ -44,7 +44,7 @@ namespace YabbaDabbaDoo.Vehicles
         private static int s_mask = -1;
         private static bool s_holding;   // neither Space nor ctrl is held: it keeps the height it had
 
-        private const string FlagKey = "ydd_glide";
+        private static readonly int FlagKey = "ydd_glide".GetStableHashCode();   // (by its hash: read every frame for every player)
 
         /// <summary>The local player is in the air on the glider.</summary>
         internal static bool Gliding => s_flying;
