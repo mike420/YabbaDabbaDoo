@@ -73,6 +73,28 @@ namespace YabbaDabbaDoo.Vehicles
             PieceManager.Instance.AddPiece(piece);
         }
 
+        /// <summary>
+        /// The propeller (a part named propeller, if the model has one) put under a pivot of its own at its origin (the model's hub),
+        /// turned so the pivot's forward is the axis it spins about: the blades' thinnest way. (Not the middle of the blades' bounds:
+        /// with an odd number of blades that is off the hub, and it would swing round in a circle.) Null if there is none.
+        /// </summary>
+        private static Transform MakePropellerSpin(Transform root)
+        {
+            Transform propeller = Part(root, "propeller");
+            if (propeller == null || propeller.GetComponent<MeshFilter>()?.sharedMesh == null)
+            {
+                return null;
+            }
+            Bounds blades = LocalBounds(root, propeller);
+            Vector3 size = blades.size;
+            Vector3 axis = size.x <= size.y && size.x <= size.z ? Vector3.right : size.y <= size.z ? Vector3.up : Vector3.forward;
+            Transform spin = new GameObject("propeller_spin").transform;
+            spin.SetParent(propeller.parent, false);
+            spin.SetPositionAndRotation(propeller.position, root.rotation * Quaternion.LookRotation(axis, axis == Vector3.up ? Vector3.forward : Vector3.up));
+            propeller.SetParent(spin, true);
+            return spin;
+        }
+
         private static bool Prepare(GameObject airship)
         {
             Transform root = airship.transform;
@@ -212,6 +234,7 @@ namespace YabbaDabbaDoo.Vehicles
             vehicle.m_detachOffset = detach;
             vehicle.m_hullMin = hull.min;
             vehicle.m_hullMax = hull.max;
+            vehicle.m_propeller = MakePropellerSpin(root);
 
             // What solid parts are left on the default layer go on the vehicle layer, like the boxes
             foreach (Collider part in airship.GetComponentsInChildren<Collider>(true))

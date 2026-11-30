@@ -51,6 +51,7 @@ namespace YabbaDabbaDoo.Vehicles
         public Transform m_seat;
         public Vector3 m_detachOffset = new Vector3(0f, 0.5f, 0f);
         public Vector3 m_hullMin, m_hullMax;   // the hull, in its own space: where it stands on the ground
+        public Transform m_propeller;          // the propeller's own pivot, spun about its forward (null: the model has none)
 
         private ZNetView m_nview;
         private Rigidbody m_body;
@@ -71,6 +72,14 @@ namespace YabbaDabbaDoo.Vehicles
         // Fuel: what the owner has burnt and not yet written down, when the pilot was last told it is empty, the owner's next look
         // in the chest for more
         private float m_fuelUsed, m_fuelWarnAt, m_refuelAt;
+
+        // Every game: the propeller, spun from how fast it moves (from where it is, so it needs nothing sent)
+        private const float PropellerIdle = 300f;        // degrees per second while someone flies it, hovering still
+        private const float PropellerPerSpeed = 100f;    // and this much more for each metre per second it goes
+        private const float PropellerEase = 900f;        // degrees per second each second it spins up and winds down at
+        private Quaternion m_propellerRest;
+        private float m_propellerAngle, m_propellerRate, m_movedSpeed;
+        private Vector3 m_lastPos;
         private Container m_chest;
 
         internal static IEnumerable<FlintstoneAirship> All => s_all;
@@ -143,6 +152,37 @@ namespace YabbaDabbaDoo.Vehicles
                 s_groundMask = LayerMask.GetMask("Default", "static_solid", "Default_small", "piece", "terrain");
             }
             s_all.Add(this);
+            m_propellerRest = m_propeller != null ? m_propeller.localRotation : Quaternion.identity;
+            m_lastPos = transform.position;
+        }
+
+        /// <summary>
+        /// Every game, every frame: the propeller turns while someone flies it (with fuel in it), a little hovering still and faster the
+        /// faster it goes; with no one at the controls it winds down to a stop.
+        /// </summary>
+        private void Update()
+        {
+            float dt = Time.deltaTime;
+            if (dt <= 0f || m_nview == null || !m_nview.IsValid())
+            {
+                return;
+            }
+            Vector3 pos = transform.position;
+            float moved = (pos - m_lastPos).magnitude / dt;
+            m_lastPos = pos;
+            m_movedSpeed = Mathf.Lerp(m_movedSpeed, Mathf.Min(moved, 60f), 1f - Mathf.Exp(-5f * dt));   // (smoothed: a jump of the synced position is not a burst)
+            if (m_propeller == null)
+            {
+                return;
+            }
+            float wanted = Pilot != 0L && Fuelled ? PropellerIdle + PropellerPerSpeed * m_movedSpeed : 0f;
+            m_propellerRate = Mathf.MoveTowards(m_propellerRate, wanted, PropellerEase * dt);
+            if (m_propellerRate <= 0f)
+            {
+                return;
+            }
+            m_propellerAngle = Mathf.Repeat(m_propellerAngle + m_propellerRate * dt, 360f);
+            m_propeller.localRotation = m_propellerRest * Quaternion.AngleAxis(m_propellerAngle, Vector3.forward);
         }
 
         private void OnDestroy()
