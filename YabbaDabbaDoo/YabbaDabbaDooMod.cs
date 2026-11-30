@@ -78,6 +78,7 @@ namespace YabbaDabbaDoo
             SpeedometerHud.Tick();
             CarMover.Tick();
             ControlsHint.Tick();
+            VehiclePins.Tick();
             Translations.Tick();
         }
 
@@ -98,6 +99,7 @@ namespace YabbaDabbaDoo
             try
             {
                 CarPrefab.ApplyCost();
+                ChestSize.ApplyAll();
             }
             catch (Exception ex)
             {

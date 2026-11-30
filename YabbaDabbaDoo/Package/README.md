@@ -31,8 +31,10 @@ Thank you for your support, and happy gaming! ⚔️  ...... (A Paypal account i
   * Sounds: an engine that climbs through the gears, rumbling rollers, tyre squeal in hard corners, a thump on landing a jump, a horn (H) and a reversing beep. Each vehicle can have its own horn: the built-in one or one of six recorded horns.
   * Headlights and tail lights that come on at night while someone drives, and brake lights that work day and night.
   * A stone-and-brass speedometer while you drive, in mph or km/h. It hides while menus or the inventory are open.
+  * Map pins for every vehicle, with its own icon and name, so you can find where you left it. Each kind can be turned off, or shown only for the ones you built.
   * Runs on fuel: Resin for the bike, Surtling Cores for the one-seat car and Black Cores for the two-seat car and the 4x4 (configurable, or none). Press Shift+E on a vehicle, or use the item on it from the hotbar, to fill it up. A fuel gauge shows beside the speedometer; out of fuel it only rolls and brakes. The cars also refuel themselves from fuel kept in their chest.
-  * A 6x4 car chest on the back. The lid opens while it is in use, and nobody can open it while someone else is driving.
+  * A chest on the back of each car (6x4 on the two-seat car and the 4x4, 6x2 on the one-seat car; each car's Chest Width and Chest Height settings change it). The lid opens while it is in use, and nobody can open it while someone else is driving.
+  * The cars pick up what drops from the trees, logs, stumps and stone they smash and the creatures they run over, straight into their chest (can be turned off).
   * A stone-age bike too (Transport tab, near a stonecutter by default; 8 Wood, 10 Stone and 2 Iron, configurable). One seat and the same controls, horn, lights and speedometer as the car, but Space pulls a wheelie instead of the handbrake and it doesn't smash trees or stone, with all its driving and building settings of its own. Its handlebars turn as you steer, your hands stay on them, and it leans into the turns. It doesn't drive on water.
   * A one-seat car too, YabbaDoo Car I (near a forge by default; 14 Wood, 14 Stone, 4 Leather Scraps and 3 Iron, configurable). The car's controls, handbrake, horn, lights, speedometer and chest, with all its driving and building settings of its own. It doesn't drive on water or smash trees and stone.
   * A 4x4 too, YabbaDoo 4x4 (near a forge by default; 30 Wood, 30 Stone, 8 Leather Scraps and 8 Iron, configurable). A rugged two-seater with the car's controls, handbrake, horn, lights, speedometer, chest, driving on water and smashing through trees and stone, with all its driving and building settings of its own. It runs on Black Cores by default and climbs hills better.
@@ -105,6 +107,9 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 || | Fuel Capacity | 5 | How many of its fuel item the car holds when full (1 to 200). |
 || | Distance Per Fuel | 1500 | How far the car goes on one of its fuel item while driven, in metres. |
 || | Refuel From Chest | true | The car tops its tank up by itself from its fuel item kept in its chest (never while the chest is open). |
+|| | Collect Smashed Drops | true | What drops from what the car smashes or runs over is picked up into its chest. What doesn't fit stays on the ground. Synced from the server. |
+|| | Chest Width | 6 | How many slots wide the car's chest is (1 to 8). Items in slots it no longer has move to free ones. |
+|| | Chest Height | 4 | How many rows the car's chest has (1 to 10). It keeps extra rows while it needs them to hold everything. |
 |![](https://imgup.uk/i/FOzGhltc.png)| Single Seat Car | Cruise Speed | 8 | The one-seat car's speed holding W, in metres per second. |
 || | Full Speed | 13 | The one-seat car's speed holding Shift+W, in metres per second. |
 || | Reverse Speed | 4 | The one-seat car's speed backing up holding S, in metres per second. |
@@ -124,6 +129,9 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 || | Fuel Capacity | 10 | How many of its fuel item the one-seat car holds when full (1 to 200). |
 || | Distance Per Fuel | 500 | How far the one-seat car goes on one of its fuel item while driven, in metres. |
 || | Refuel From Chest | true | The one-seat car tops its tank up by itself from its fuel item kept in its chest (never while the chest is open). |
+|| | Collect Smashed Drops | true | What drops from the creatures the one-seat car runs over is picked up into its chest. What doesn't fit stays on the ground. Synced from the server. |
+|| | Chest Width | 6 | How many slots wide the one-seat car's chest is (1 to 8). Items in slots it no longer has move to free ones. |
+|| | Chest Height | 2 | How many rows the one-seat car's chest has (1 to 10). It keeps extra rows while it needs them to hold everything. |
 |![](https://imgup.uk/i/CRIiQC2t.png)| 4x4 | Cruise Speed | 8 | Speed holding W, in metres per second (a running player does about 7). |
 || | Full Speed | 13 | Speed holding Shift+W, in metres per second. |
 || | Reverse Speed | 4 | Speed backing up holding S, in metres per second. |
@@ -146,10 +154,19 @@ The Bike, Two Seat Car, Single Seat Car and 4x4 settings are synced from the ser
 || | Fuel Capacity | 8 | How many of its fuel item the 4x4 holds when full (1 to 200). |
 || | Distance Per Fuel | 1500 | How far the 4x4 goes on one of its fuel item while driven, in metres. |
 || | Refuel From Chest | true | The 4x4 tops its tank up by itself from its fuel item kept in its chest (never while the chest is open). |
+|| | Collect Smashed Drops | true | What drops from what the 4x4 smashes or runs over is picked up into its chest. What doesn't fit stays on the ground. Synced from the server. |
+|| | Chest Width | 6 | How many slots wide the 4x4's chest is (1 to 8). Items in slots it no longer has move to free ones. |
+|| | Chest Height | 4 | How many rows the 4x4's chest has (1 to 10). It keeps extra rows while it needs them to hold everything. |
 |![](https://imgup.uk/i/HGz97MX7.png)| Glider | Cruise Speed | 12 | How fast the glider goes with nothing held, in metres per second (it stalls at about a third of this). Synced from the server. |
 || | Top Speed | 20 | The fastest it can go, holding W or diving, in metres per second. Synced from the server. |
 || | Cost | Wood:10, LeatherScraps:10, Resin:5 | What the glider costs to craft, as Item:Amount pairs separated by commas (item prefab names). Read when the game loads. |
 || | Crafting Station | Workbench | The station the glider is crafted at, by the same names as the car's, or None. Read when the game loads. |
+|| Map Pins | Allow Map Pins | true | Whether players may have vehicle map pins at all. Synced from the server. |
+|| | Two Seat Cars | true | A pin on your map where each two-seat car is (where you last saw it; the host and single-player games know them all). Not saved with your map. |
+|| | Single Seat Cars | true | The same for the one-seat cars. |
+|| | 4x4s | true | The same for the 4x4s. |
+|| | Bikes | true | The same for the bikes. |
+|| | Only Ones I Built | false | Pins only for the vehicles you built yourself. |
 
 <br>
 
@@ -176,7 +193,6 @@ For Nexus downloads you will need to install manually.
   * <a href="https://valheim.hexium.gg/mods/MagicMike/CorewoodFortified">Corewood Fortified</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/ChestPreview">Chest Preview</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/DestroyIt">Destroy It</a>
-  * <a href="https://valheim.hexium.gg/mods/MagicMike/EinherjarBodies">Einherjar Bodies</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/ExtraInventorySlots">Extra Inventory Slots</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/MyDirtyHoe">My Dirty Hoe</a>
   * <a href="https://valheim.hexium.gg/mods/MagicMike/ValheimSkies">Valheim Skies</a>

@@ -131,6 +131,7 @@ namespace YabbaDabbaDoo.Vehicles
 
         // The sounds: every game hears the engine and the rolling; the owner, who knows the springs, the landings
         private CarSound m_sound;
+        private SmashCollector m_collector;   // what it smashes, picked up into its chest (the cars)
         private CarSplash m_splash;
         private CarWake m_wake;
         private CarSkids m_skids;
@@ -232,6 +233,7 @@ namespace YabbaDabbaDoo.Vehicles
 
             m_colliders = GetComponentsInChildren<Collider>(true);
             m_chest = GetComponentInChildren<Container>(true);
+            m_collector = m_chest != null ? new SmashCollector(this) : null;
             m_frontRest = transform.InverseTransformPoint(m_frontAxle.position);
             m_backRest = transform.InverseTransformPoint(m_backAxle.position);
             m_frontSpinRest = m_frontAxle.localRotation;
@@ -792,7 +794,7 @@ namespace YabbaDabbaDoo.Vehicles
                 return;   // (never had anything in it)
             }
             Inventory shown = m_chest.GetInventory();
-            Inventory contents = new Inventory("ydd_refuel", null, shown.GetWidth(), shown.GetHeight());
+            Inventory contents = new Inventory("ydd_refuel", null, Mathf.Max(shown.GetWidth(), ChestSize.LoadWidth), shown.GetHeight());   // (wide: nothing saved outside the chest's size is dropped)
             contents.Load(new ZPackage(saved));
             string fuelName = fuel.m_itemData.m_shared.m_name;
             int take = Mathf.Min(room, contents.CountItems(fuelName));
@@ -915,6 +917,7 @@ namespace YabbaDabbaDoo.Vehicles
                 m_refuelAt = Time.time + 2f;
                 RefuelFromChest();
             }
+            m_collector?.Tick(m_nview, m_chest);
             bool driven = m_seatValid[DriverSeat] && Time.time - m_inputAt < 0.4f;
             float throttle = driven ? m_throttle : 0f;
             float steerIn = driven ? m_steerIn : 0f;
@@ -1239,6 +1242,7 @@ namespace YabbaDabbaDoo.Vehicles
                     hit.m_radius = Mathf.Max(size.x, size.y, size.z) * 0.6f;
                 }
                 target.Damage(hit);
+                m_collector?.Note(hit.m_point, SmashCollector.Window);
                 smashed++;
             }
             if (creatures)
@@ -1312,6 +1316,7 @@ namespace YabbaDabbaDoo.Vehicles
                 hit.m_pushForce = speed * 30f;
                 hit.m_attacker = driver.GetZDOID();
                 creature.Damage(hit);
+                m_collector?.Note(creature.transform.position, SmashCollector.CreatureWindow);
                 hits++;
             }
             return hits;
