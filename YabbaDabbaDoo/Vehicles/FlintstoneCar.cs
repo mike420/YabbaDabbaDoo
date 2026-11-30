@@ -13,7 +13,7 @@ namespace YabbaDabbaDoo.Vehicles
     /// Multiplayer: the seats are claimed through the car's owner, and whoever takes the driver's seat is handed the car (its ZDO), so the
     /// physics runs on the driver's game and ZSyncTransform carries it to everyone else. Every game spins the rollers from how it moves.
     /// </summary>
-    internal class FlintstoneCar : MonoBehaviour, Hoverable, Interactable, IDoodadController
+    internal class FlintstoneCar : MonoBehaviour, Hoverable, Interactable, IDoodadController, IGauges
     {
         internal const int DriverSeat = 0;
         internal const int PassengerSeat = 1;
@@ -174,21 +174,21 @@ namespace YabbaDabbaDoo.Vehicles
 
         /// <summary>Where the front and back axles are, in its own space, as built.</summary>
         /// <summary>How fast it goes holding W, and with Shift: the car's settings or the bike's.</summary>
-        internal float CruiseSpeed => GetSettings().CruiseSpeed.Value;
-        internal float TopSpeed => GetSettings().RunSpeed.Value;
+        public float CruiseSpeed => GetSettings().CruiseSpeed.Value;
+        public float TopSpeed => GetSettings().RunSpeed.Value;
 
         /// <summary>Its own driving and building settings: the car's, the one-seat car's or the bike's. A method rather than
         /// a property, so Jotunn does not follow it into the config file (and warn about its dictionaries) when it registers the pieces.</summary>
         internal VehicleSettings GetSettings() => m_bike ? MainConfig.Bike : m_single ? MainConfig.Single : m_fourByFour ? MainConfig.FourByFour : MainConfig.Car;
 
         /// <summary>The item it runs on; null if it needs none (its Fuel Item setting is None, or names no item the game has).</summary>
-        internal ItemDrop FuelItem => FuelPrefab(GetSettings().FuelItem?.Value);
+        public ItemDrop FuelItem => FuelPrefab(GetSettings().FuelItem?.Value);
 
         /// <summary>How many of its fuel item it holds when full.</summary>
-        internal int FuelCapacity => GetSettings().FuelCapacity != null ? GetSettings().FuelCapacity.Value : 0;
+        public int FuelCapacity => GetSettings().FuelCapacity != null ? GetSettings().FuelCapacity.Value : 0;
 
         /// <summary>How much fuel is in it, in items: every game can tell.</summary>
-        internal float Fuel => m_nview != null && m_nview.IsValid() ? Mathf.Max(0f, m_nview.GetZDO().GetFloat(FuelKey, 0f) - m_fuelUsed) : 0f;
+        public float Fuel => m_nview != null && m_nview.IsValid() ? Mathf.Max(0f, m_nview.GetZDO().GetFloat(FuelKey, 0f) - m_fuelUsed) : 0f;
 
         /// <summary>It can drive: it has fuel, or needs none.</summary>
         internal bool Fuelled => FuelItem == null || Fuel > 0f;
@@ -197,7 +197,7 @@ namespace YabbaDabbaDoo.Vehicles
         internal Vector3 BackHub => m_backRest;
 
         /// <summary>How fast it is going along its nose, in metres per second (negative backing up): every game can tell.</summary>
-        internal float Speed => m_speed;
+        public float Speed => m_speed;
 
         /// <summary>The car this player sits in (either seat), or null.</summary>
         internal static FlintstoneCar SatIn(Player player)
@@ -688,7 +688,7 @@ namespace YabbaDabbaDoo.Vehicles
         // ---- fuel -----------------------------------------------------------------------------------------------------------
 
         /// <summary>The item a Fuel Item setting names (null for None, or a name the game doesn't know: then it needs no fuel).</summary>
-        private static ItemDrop FuelPrefab(string name)
+        internal static ItemDrop FuelPrefab(string name)
         {
             name = (name ?? "").Trim();
             if (name.Length == 0 || name.Equals("None", StringComparison.OrdinalIgnoreCase) || ObjectDB.instance == null)

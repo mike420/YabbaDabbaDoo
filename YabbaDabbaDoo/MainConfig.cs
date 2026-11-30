@@ -17,6 +17,7 @@ namespace YabbaDabbaDoo
         internal const string DefaultGliderCost = "Wood:10, LeatherScraps:10, Resin:5";
         internal const string DefaultSingleCost = "Wood:14, Stone:14, LeatherScraps:4, Iron:3";
         internal const string DefaultFourByFourCost = "Wood:30, Stone:30, LeatherScraps:8, Iron:8";
+        internal const string DefaultAirshipCost = "Wood:30, LeatherScraps:20, Iron:2";
 
         public static ConfigEntry<string> GliderCost, GliderStation;
         public static ConfigEntry<float> GliderCruiseSpeed, GliderMaxSpeed;
@@ -53,7 +54,7 @@ namespace YabbaDabbaDoo
         public static ConfigEntry<bool> allowPins, pinCar, pinSingle, pinFourByFour, pinBike, pinsOnlyMine;
 
         /// <summary>The car's, the one-seat car's and the bike's own driving and building settings.</summary>
-        internal static VehicleSettings Car, Single, Bike, FourByFour;
+        internal static VehicleSettings Car, Single, Bike, FourByFour, Airship;
 
         public static void InitConfigs(ConfigFile config)
         {
@@ -197,6 +198,23 @@ namespace YabbaDabbaDoo
 
             GliderCruiseSpeed = config.BindConfigInOrder("Glider", "Cruise Speed", defaultValue: 12f, "How fast the glider goes with nothing held, in metres per second (it stalls at half of this, and drops its nose to pick the speed back up). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(8f, 30f));
             GliderMaxSpeed = config.BindConfigInOrder("Glider", "Top Speed", defaultValue: 20f, "The fastest it can go, holding W or diving, in metres per second. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(10f, 50f));
+
+            // The airship: its flying and its cost (the pilot's game flies it, with the server's settings)
+            Airship = new VehicleSettings { What = "airship", DefaultCost = DefaultAirshipCost };
+            Airship.CruiseSpeed = config.BindConfigInOrder("Airship", "Cruise Speed", defaultValue: 10f, "How fast the airship goes holding W, in metres per second. Let go and it keeps the speed it has; S slows it down to a hover. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(2f, 30f));
+            Airship.RunSpeed = config.BindConfigInOrder("Airship", "Top Speed", defaultValue: 18f, "How fast the airship goes holding Shift+W, in metres per second. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(2f, 50f));
+            Airship.Acceleration = config.BindConfigInOrder("Airship", "Acceleration", defaultValue: 3f, "How quickly the airship picks up speed, in metres per second each second. Slowing down (S) is a little stronger. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(0.5f, 10f));
+            Airship.ClimbSpeed = config.BindConfigInOrder("Airship", "Climb Speed", defaultValue: 5f, "How fast the airship climbs holding Jump (Space), in metres per second. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(1f, 15f));
+            Airship.DescendSpeed = config.BindConfigInOrder("Airship", "Descend Speed", defaultValue: 4f, "How fast the airship comes down holding Crouch (left Ctrl), in metres per second. It slows near the ground to land gently. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(1f, 15f));
+            Airship.TurnRate = config.BindConfigInOrder("Airship", "Turn Rate", defaultValue: 35f, "How fast the airship turns holding A or D, in degrees per second (the same moving or hovering). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(5f, 120f));
+            Airship.Cost = config.BindConfigInOrder("Airship", "Cost", defaultValue: DefaultAirshipCost, "What the airship costs to build with the hammer, as Item:Amount pairs separated by commas (item prefab names, e.g. Wood, LeatherScraps, Iron). Airships already built keep what they cost. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+            Airship.Station = config.BindConfigInOrder("Airship", "Crafting Station", defaultValue: "Workbench", "The crafting station the airship must be built near: Workbench, Forge, Stonecutter, ArtisanTable, BlackForge, GaldrTable, Cauldron, MeadKetill or FoodPreparationTable, a modded station's prefab name, or None to build it anywhere. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+            Airship.FuelItem = config.BindConfigInOrder("Airship", "Fuel Item", defaultValue: "BlackCore", "What the airship runs on: an item's prefab name (e.g. Resin, Coal, SurtlingCore, BlackCore), or None to fly it without fuel. Add it with Shift+E on the captain's seat, or by using the item on the seat from the hotbar. Out of fuel, it can't take off, and in the air it sinks gently down and lands. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+            Airship.FuelCapacity = config.BindConfigInOrder("Airship", "Fuel Capacity", defaultValue: 5, "How many of its fuel item the airship holds when full. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<int>(1, 200));
+            Airship.FuelDistance = config.BindConfigInOrder("Airship", "Distance Per Fuel", defaultValue: 1500f, "How far the airship goes on one of its fuel item, in metres, while you fly it (hovering still uses none). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<float>(10f, 10000f));
+            Airship.RefuelFromChest = config.BindConfigInOrder("Airship", "Refuel From Chest", defaultValue: true, "On: the airship tops its tank up by itself from its fuel item kept in its own chest (never while someone has the chest open). Off: only what you add by hand goes in. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);
+            Airship.ChestWidth = config.BindConfigInOrder("Airship", "Chest Width", defaultValue: 6, "How many slots wide the airship's chest is. Items in slots it no longer has move to free ones (the chest grows taller to fit them if it must). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<int>(1, 8));
+            Airship.ChestHeight = config.BindConfigInOrder("Airship", "Chest Height", defaultValue: 2, "How many rows of slots the airship's chest has. Items in rows it no longer has move to free slots (the chest keeps extra rows while it needs them to hold everything). Synced from the server.", synced: true, sectionOrder: true, settingOrder: true, acceptableValues: new AcceptableValueRange<int>(1, 10));
 
             // Map pins: where the vehicles are, on this player's map (each player chooses which, if the server allows them at all)
             allowPins = config.BindConfigInOrder("Map Pins", "Allow Map Pins", defaultValue: true, "On: players may show pins on their map where the vehicles are (each chooses which below). Off: no one gets them, whatever their own settings say. Synced from the server.", synced: true, sectionOrder: true, settingOrder: true);

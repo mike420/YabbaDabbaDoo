@@ -14,6 +14,8 @@
       <li>New: map pins for every vehicle, with its own icon and name. On a server you see the ones you have been near, where you last saw them. Each kind can be turned off, or shown only for the ones you built, in the new Map Pins section. The server can turn them off for everyone with Allow Map Pins.</li>
       <li>New: Chest Width and Chest Height settings for each car's chest (by default 6x4 on the two-seat car and the 4x4, 6x2 on the one-seat car). Shrinking a chest loses nothing: items move to free slots, and the chest keeps extra rows while it needs them.</li>
       <li>New: Headlight Range and Headlight Spot Angle settings for each vehicle (30 metres and 30 degrees by default, as before; synced from the server).</li>
+      <li>New: the YabbaDoo Airship. Take the captain's seat and press Space once to take off; Space climbs, Ctrl comes down, W/S faster or slower (down to a hover), A/D turn, even in place. Let go and it holds its height. It stays level, so others can climb its ladders and stand on the deck or sit in its two passenger seats while it flies, and it has a chest. It lands on the ground or the water, and with no one at the controls it sinks gently down by itself. Built near a workbench for 30 Wood, 20 Leather Scraps and 2 Iron by default; it runs on Black Cores (5 to a tank, 1500 metres each) and refuels from its 6x2 chest. Its cost, crafting station, speeds, fuel and chest size are in the new Airship section (synced from the server).</li>
+      <li>The cars' chests are now just called Chest.</li>
     </ul>
     </td>
   </tr>

@@ -326,14 +326,21 @@ namespace YabbaDabbaDoo.Vehicles
         }
     }
 
-    /// <summary>A player wearing the glider takes no fall damage, flying or not.</summary>
+    /// <summary>
+    /// A player wearing the glider takes no fall damage, flying or not; nor does one landing on the airship's deck (it moves under them:
+    /// coming down with it can look like a fall).
+    /// </summary>
     [HarmonyPatch(typeof(Character), nameof(Character.Damage))]
     internal static class Character_Damage_Patch
     {
         private static bool Prefix(Character __instance, HitData hit)
         {
             Player player = __instance as Player;
-            return player == null || hit == null || hit.m_hitType != HitData.HitType.Fall || !GliderFlight.Worn(player);
+            if (player == null || hit == null || hit.m_hitType != HitData.HitType.Fall)
+            {
+                return true;
+            }
+            return !GliderFlight.Worn(player) && !(player.m_lastGroundBody != null && player.m_lastGroundBody.GetComponent<FlintstoneAirship>() != null);
         }
     }
 

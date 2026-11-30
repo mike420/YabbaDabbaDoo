@@ -18,7 +18,7 @@ namespace YabbaDabbaDoo.Patches
 
     /// <summary>
     /// While the car is being moved (and just after), attack puts it down and block leaves it: neither swings or raises anything.
-    /// At the wheel, jump is the handbrake: it doesn't get the driver out.
+    /// At the wheel, jump is the handbrake: it doesn't get the driver out. Flying the airship, jump and crouch climb and come down.
     /// </summary>
     [HarmonyPatch(typeof(Player), nameof(Player.SetControls))]
     internal static class Player_SetControls_Patch
@@ -33,6 +33,10 @@ namespace YabbaDabbaDoo.Patches
             if (__instance.GetDoodadController() is FlintstoneCar)
             {
                 jump = false;
+            }
+            if (__instance.GetDoodadController() is FlintstoneAirship)
+            {
+                jump = crouch = false;   // (Space climbs and ctrl comes down: neither gets the pilot up)
             }
             if (jump && !GliderFlight.Gliding)
             {

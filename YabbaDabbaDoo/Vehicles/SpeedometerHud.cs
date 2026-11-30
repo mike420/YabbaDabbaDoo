@@ -34,7 +34,7 @@ namespace YabbaDabbaDoo.Vehicles
         private const float FuelStart = -FuelSweep * 0.5f;
         private const float FuelLow = 0.2f;   // of a full tank: the red band, and the figures turn red
 
-        private static FlintstoneCar s_car;
+        private static IGauges s_car;   // (the car, bike or airship being driven)
         private static float s_shown;
         private static float s_fuelShown = -1f;
         private static Texture2D s_fuelFace;
@@ -57,7 +57,7 @@ namespace YabbaDabbaDoo.Vehicles
             {
                 return;
             }
-            FlintstoneCar car = FlintstoneCar.SatIn(Player.m_localPlayer);
+            IGauges car = (IGauges)FlintstoneCar.SatIn(Player.m_localPlayer) ?? FlintstoneAirship.Piloted(Player.m_localPlayer);
             if (car == null || !MainConfig.speedometer.Value && car.FuelItem == null)
             {
                 s_fuelShown = -1f;
@@ -79,7 +79,7 @@ namespace YabbaDabbaDoo.Vehicles
 
         internal static void Draw()
         {
-            FlintstoneCar car = s_car;
+            IGauges car = s_car;
             if (car == null || Event.current.type != EventType.Repaint || Hud.IsUserHidden() || MenuOpen())
             {
                 return;
@@ -138,7 +138,7 @@ namespace YabbaDabbaDoo.Vehicles
         }
 
         /// <summary>The fuel gauge: its face, E and F, the needle, and the fuel item's icon over how many are left (red when low).</summary>
-        private static void FuelGauge(FlintstoneCar car, float cx, float cy, float radius)
+        private static void FuelGauge(IGauges car, float cx, float cy, float radius)
         {
             if (!EnsureFuelFace())
             {

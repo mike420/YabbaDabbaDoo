@@ -115,6 +115,7 @@ namespace YabbaDabbaDoo.Vehicles
             ApplyCost(SinglePrefabName, MainConfig.Single);
             ApplyCost(FourByFourPrefabName, MainConfig.FourByFour);
             ApplyCost(BikePrefab.PrefabName, MainConfig.Bike);
+            ApplyCost(AirshipPrefab.PrefabName, MainConfig.Airship);
         }
 
         private static void ApplyCost(string prefabName, VehicleSettings settings)

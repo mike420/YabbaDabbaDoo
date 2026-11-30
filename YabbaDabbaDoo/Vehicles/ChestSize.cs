@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace YabbaDabbaDoo.Vehicles
@@ -16,7 +17,7 @@ namespace YabbaDabbaDoo.Vehicles
         /// <summary>Wide enough for any chest's saved contents to load whole.</summary>
         internal const int LoadWidth = 64;
 
-        /// <summary>The settings of the car this chest belongs to, or null (not a car's chest, or the car has no chest settings).</summary>
+        /// <summary>The settings of the car (or airship) this chest belongs to, or null (not one's chest, or it has no chest settings).</summary>
         internal static VehicleSettings SettingsOf(Container container)
         {
             if (container == null)
@@ -25,20 +26,29 @@ namespace YabbaDabbaDoo.Vehicles
             }
             // Its ZNetView is the car's own once it has woken (the root override): one look there, as it is asked of every chest in the
             // world each second. Before that (in its Awake), up its parents.
-            FlintstoneCar car = container.m_nview != null ? container.m_nview.GetComponent<FlintstoneCar>() : container.GetComponentInParent<FlintstoneCar>(true);
-            VehicleSettings settings = car != null ? car.GetSettings() : null;
+            VehicleSettings settings;
+            if (container.m_nview != null)
+            {
+                FlintstoneCar car = container.m_nview.GetComponent<FlintstoneCar>();
+                settings = car != null ? car.GetSettings() : container.m_nview.GetComponent<FlintstoneAirship>() != null ? MainConfig.Airship : null;
+            }
+            else
+            {
+                FlintstoneCar car = container.GetComponentInParent<FlintstoneCar>(true);
+                settings = car != null ? car.GetSettings() : container.GetComponentInParent<FlintstoneAirship>(true) != null ? MainConfig.Airship : null;
+            }
             return settings != null && settings.ChestWidth != null && settings.ChestHeight != null ? settings : null;
         }
 
         /// <summary>
-        /// Every car's chest in this game put to the size its settings give now (the settings changed). Nothing is reloaded: what is
+        /// Every car's (and airship's) chest in this game put to the size its settings give now (the settings changed). Nothing is reloaded: what is
         /// already in each one is fitted in place, and the owner saves it (or, not up to date, when it next loads).
         /// </summary>
         internal static void ApplyAll()
         {
-            foreach (FlintstoneCar car in FlintstoneCar.All)
+            foreach (MonoBehaviour vehicle in FlintstoneCar.All.Cast<MonoBehaviour>().Concat(FlintstoneAirship.All))
             {
-                Container chest = car != null ? car.GetComponentInChildren<Container>(true) : null;
+                Container chest = vehicle != null ? vehicle.GetComponentInChildren<Container>(true) : null;
                 VehicleSettings settings = SettingsOf(chest);
                 if (settings == null)
                 {

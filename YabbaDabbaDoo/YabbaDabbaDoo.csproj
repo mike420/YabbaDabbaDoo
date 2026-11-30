@@ -61,6 +61,8 @@
     <Compile Include="PieceAssets.cs" />
     <Compile Include="Vehicles\AirshipPrefab.cs" />
     <Compile Include="Vehicles\BikePrefab.cs" />
+    <Compile Include="Vehicles\FlintstoneAirship.cs" />
+    <Compile Include="Vehicles\IGauges.cs" />
     <Compile Include="Vehicles\ChestSize.cs" />
     <Compile Include="Vehicles\SmashCollector.cs" />
     <Compile Include="Vehicles\VehiclePins.cs" />

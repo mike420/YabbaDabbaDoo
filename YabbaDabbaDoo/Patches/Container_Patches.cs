@@ -5,7 +5,8 @@ namespace YabbaDabbaDoo.Patches
 {
     /// <summary>
     /// The car's chest can't be opened while someone else drives. Opening a chest hands the whole object to whoever opens it, and the
-    /// car is that object: it would take the car from its driver mid-drive (and the driver's keys with it).
+    /// car is that object: it would take the car from its driver mid-drive (and the driver's keys with it). The same for the airship
+    /// while someone else flies it.
     /// </summary>
     [HarmonyPatch(typeof(Container), nameof(Container.Interact))]
     internal static class Container_Interact_Patch
@@ -17,7 +18,9 @@ namespace YabbaDabbaDoo.Patches
                 return true;
             }
             FlintstoneCar car = __instance.GetComponentInParent<FlintstoneCar>();
-            if (car == null || !car.enabled || !car.DrivenByOther(player))
+            FlintstoneAirship airship = car == null ? __instance.GetComponentInParent<FlintstoneAirship>() : null;
+            bool takenByOther = car != null ? car.enabled && car.DrivenByOther(player) : airship != null && airship.enabled && airship.PilotedByOther(player);
+            if (!takenByOther)
             {
                 return true;
             }

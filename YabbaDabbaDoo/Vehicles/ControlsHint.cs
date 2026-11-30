@@ -55,7 +55,7 @@ namespace YabbaDabbaDoo.Vehicles
             }
 
             Player me = Player.m_localPlayer;
-            bool driving = me != null && me.GetDoodadController() is FlintstoneCar;
+            bool driving = me != null && (me.GetDoodadController() is FlintstoneCar || me.GetDoodadController() is FlintstoneAirship);
             if (!ours)
             {
                 s_text = null;   // another message took its place

@@ -6,7 +6,8 @@ namespace YabbaDabbaDoo.Patches
 {
     /// <summary>
     /// Getting out of a car seat, however it happens: the game would stand the player where the seat is (inside the car, through its
-    /// roof). The car puts them down beside it instead.
+    /// roof). The car puts them down beside it instead. The airship's seats (the pilot's and the passengers'): stood on its deck beside
+    /// the seat, not inside the bench.
     /// </summary>
     [HarmonyPatch(typeof(Player), nameof(Player.AttachStop))]
     internal static class Player_AttachStop_Patch
@@ -20,7 +21,7 @@ namespace YabbaDabbaDoo.Patches
             if (__instance == Player.m_localPlayer && Attached(__instance))
             {
                 Transform attach = AttachPoint(__instance);
-                if (attach != null && attach.GetComponentInParent<FlintstoneCar>() != null)
+                if (attach != null && (attach.GetComponentInParent<FlintstoneCar>() != null || attach.GetComponentInParent<FlintstoneAirship>() != null))
                 {
                     __state = attach;
                 }
@@ -37,6 +38,12 @@ namespace YabbaDabbaDoo.Patches
             if (car != null)
             {
                 car.PlaceOutside(__instance, __state);
+                return;
+            }
+            FlintstoneAirship airship = __state.GetComponentInParent<FlintstoneAirship>();
+            if (airship != null)
+            {
+                airship.PlaceOnDeck(__instance, __state);
             }
         }
     }
@@ -46,6 +53,7 @@ namespace YabbaDabbaDoo.Patches
     /// below, or on the nearest land if that is the sea.
     /// Quitting the game (or the game saving) while sat in a car: the game remembers where the player is, which is the seat, and they
     /// would come back standing on it, through the roof. They are remembered beside the car instead, where they would have got out.
+    /// Quitting while flying the airship: it comes down by itself without them, so they are remembered on the ground below.
     /// </summary>
     [HarmonyPatch(typeof(PlayerProfile), nameof(PlayerProfile.SaveLogoutPoint))]
     internal static class PlayerProfile_SaveLogoutPoint_Patch
@@ -57,7 +65,8 @@ namespace YabbaDabbaDoo.Patches
             {
                 return;
             }
-            Vector3? spot = FlintstoneCar.SatIn(player)?.LogoutSpot(player) ?? GliderFlight.LogoutSpot(player);   // (in a car: beside it; gliding: on the ground)
+            // (in a car: beside it; gliding, or flying the airship: on the ground)
+            Vector3? spot = FlintstoneCar.SatIn(player)?.LogoutSpot(player) ?? GliderFlight.LogoutSpot(player) ?? FlintstoneAirship.LogoutSpot(player);
             if (spot.HasValue)
             {
                 __instance.SetLogoutPoint(spot.Value);

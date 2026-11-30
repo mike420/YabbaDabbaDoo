@@ -4,7 +4,7 @@ namespace YabbaDabbaDoo
 {
     /// <summary>
     /// The driving and building settings of one kind of vehicle, each in a section of its own: the car's (Two Seat Car), the one-seat
-    /// car's (Single Seat Car) or the bike's (Bike). Each vehicle reads its own; the keys, volumes, speedometer
+    /// car's (Single Seat Car), the 4x4's (4x4), the bike's (Bike) or the airship's (Airship). Each vehicle reads its own; the keys, volumes, speedometer
     /// and controls message are shared (see MainConfig).
     /// </summary>
     internal sealed class VehicleSettings
@@ -24,9 +24,10 @@ namespace YabbaDabbaDoo
         internal ConfigEntry<string> FuelItem;
         internal ConfigEntry<int> FuelCapacity;
         internal ConfigEntry<float> FuelDistance;
-        internal ConfigEntry<bool> RefuelFromChest;   // the cars: it tops its tank up from its own chest (the bike has no chest)
+        internal ConfigEntry<bool> RefuelFromChest;   // the cars and the airship: it tops its tank up from its own chest (the bike has no chest)
         internal ConfigEntry<bool> CollectDrops;   // the cars: what they smash or run over is picked up into their chest (see SmashCollector)
-        internal ConfigEntry<int> ChestWidth, ChestHeight;   // the cars: their chest's size in slots (see ChestSize)
+        internal ConfigEntry<int> ChestWidth, ChestHeight;   // the cars and the airship: their chest's size in slots (see ChestSize)
         internal ConfigEntry<float> HeadlightRange, HeadlightAngle;   // the headlights' spot lights: how far they reach, how wide their beam
+        internal ConfigEntry<float> ClimbSpeed, DescendSpeed;   // the airship: how fast it goes up and down (it also uses CruiseSpeed, RunSpeed, Acceleration, TurnRate, Cost, Station, the fuel and the chest's)
     }
 }
