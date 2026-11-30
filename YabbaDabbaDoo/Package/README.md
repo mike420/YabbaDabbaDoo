@@ -189,6 +189,7 @@ The Bike, Two Seat Car, Single Seat Car, 4x4, Glider and Airship settings and Al
 || | Single Seat Cars | true | The same for the one-seat cars. |
 || | 4x4s | true | The same for the 4x4s. |
 || | Bikes | true | The same for the bikes. |
+|| | Airships | true | The same for the airships. |
 || | Only Ones I Built | false | Pins only for the vehicles you built yourself. |
 
 <br>

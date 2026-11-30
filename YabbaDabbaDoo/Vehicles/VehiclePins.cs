@@ -53,7 +53,8 @@ namespace YabbaDabbaDoo.Vehicles
             Follow(zdos);
         }
 
-        private static bool AnyShown() => MainConfig.pinCar.Value || MainConfig.pinSingle.Value || MainConfig.pinFourByFour.Value || MainConfig.pinBike.Value;
+        private static bool AnyShown() => MainConfig.pinCar.Value || MainConfig.pinSingle.Value || MainConfig.pinFourByFour.Value || MainConfig.pinBike.Value
+            || MainConfig.pinAirship.Value;
 
         private static void LookUpKinds()
         {
@@ -64,6 +65,7 @@ namespace YabbaDabbaDoo.Vehicles
                 AddKind(CarPrefab.SinglePrefabName, MainConfig.pinSingle);
                 AddKind(CarPrefab.FourByFourPrefabName, MainConfig.pinFourByFour);
                 AddKind(BikePrefab.PrefabName, MainConfig.pinBike);
+                AddKind(AirshipPrefab.PrefabName, MainConfig.pinAirship);
             }
             if (ZNetScene.instance == null)
             {
@@ -177,10 +179,16 @@ namespace YabbaDabbaDoo.Vehicles
                 && (!MainConfig.pinsOnlyMine.Value || zdo.GetLong(ZDOVars.s_creator) == me);
         }
 
+        /// <summary>The vehicle this player sits in: a car's seat, or the airship's (the captain's or a passenger's).</summary>
         private static ZDOID Riding()
         {
-            FlintstoneCar car = FlintstoneCar.SatIn(Player.m_localPlayer);
-            ZNetView view = car != null ? car.GetComponent<ZNetView>() : null;
+            Player me = Player.m_localPlayer;
+            Component vehicle = FlintstoneCar.SatIn(me);
+            if (vehicle == null && me.IsAttached() && me.m_attachPoint != null)
+            {
+                vehicle = me.m_attachPoint.GetComponentInParent<FlintstoneAirship>();
+            }
+            ZNetView view = vehicle != null ? vehicle.GetComponent<ZNetView>() : null;
             return view != null && view.IsValid() ? view.GetZDO().m_uid : ZDOID.None;
         }
 

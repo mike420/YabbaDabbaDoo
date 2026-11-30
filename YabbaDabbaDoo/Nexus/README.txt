@@ -220,6 +220,7 @@ The Bike, Two Seat Car, Single Seat Car, 4x4, Glider and Airship settings and Al
 [*][b]Single Seat Cars[/b] (default true) - The same for the one-seat cars.
 [*][b]4x4s[/b] (default true) - The same for the 4x4s.
 [*][b]Bikes[/b] (default true) - The same for the bikes.
+[*][b]Airships[/b] (default true) - The same for the airships.
 [*][b]Only Ones I Built[/b] (default false) - Pins only for the vehicles you built yourself.
 [/list]
 

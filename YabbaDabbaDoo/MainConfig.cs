@@ -51,9 +51,9 @@ namespace YabbaDabbaDoo
         public static ConfigEntry<bool> driveOnWater;
         public static ConfigEntry<bool> allowMoving;
         public static ConfigEntry<KeyboardShortcut> moveKey;
-        public static ConfigEntry<bool> allowPins, pinCar, pinSingle, pinFourByFour, pinBike, pinsOnlyMine;
+        public static ConfigEntry<bool> allowPins, pinCar, pinSingle, pinFourByFour, pinBike, pinAirship, pinsOnlyMine;
 
-        /// <summary>The car's, the one-seat car's and the bike's own driving and building settings.</summary>
+        /// <summary>Each vehicle's own driving (or flying) and building settings: the car's, the one-seat car's, the bike's, the 4x4's and the airship's.</summary>
         internal static VehicleSettings Car, Single, Bike, FourByFour, Airship;
 
         public static void InitConfigs(ConfigFile config)
@@ -222,6 +222,7 @@ namespace YabbaDabbaDoo
             pinSingle = config.BindConfigInOrder("Map Pins", "Single Seat Cars", defaultValue: true, "Show a pin on the map where each one-seat car is, as for the two-seat cars.", synced: false, sectionOrder: true, settingOrder: true);
             pinFourByFour = config.BindConfigInOrder("Map Pins", "4x4s", defaultValue: true, "Show a pin on the map where each 4x4 is, as for the two-seat cars.", synced: false, sectionOrder: true, settingOrder: true);
             pinBike = config.BindConfigInOrder("Map Pins", "Bikes", defaultValue: true, "Show a pin on the map where each bike is, as for the two-seat cars.", synced: false, sectionOrder: true, settingOrder: true);
+            pinAirship = config.BindConfigInOrder("Map Pins", "Airships", defaultValue: true, "Show a pin on the map where each airship is, as for the two-seat cars.", synced: false, sectionOrder: true, settingOrder: true);
             pinsOnlyMine = config.BindConfigInOrder("Map Pins", "Only Ones I Built", defaultValue: false, "On: pins only for the vehicles you built yourself. Off: for everyone's.", synced: false, sectionOrder: true, settingOrder: true);
 
             CarryOverOldSections(config);
