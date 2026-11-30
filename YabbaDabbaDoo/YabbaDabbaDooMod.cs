@@ -143,6 +143,14 @@ namespace YabbaDabbaDoo
             }
             try
             {
+                AirshipPrefab.Register();
+            }
+            catch (Exception ex)
+            {
+                Jotunn.Logger.LogError("Exception caught while adding the airship: " + ex);
+            }
+            try
+            {
                 GliderItem.Register();
             }
             catch (Exception ex)

@@ -59,6 +59,7 @@
     <Compile Include="MainConfig.cs" />
     <Compile Include="VehicleSettings.cs" />
     <Compile Include="PieceAssets.cs" />
+    <Compile Include="Vehicles\AirshipPrefab.cs" />
     <Compile Include="Vehicles\BikePrefab.cs" />
     <Compile Include="Vehicles\ChestSize.cs" />
     <Compile Include="Vehicles\SmashCollector.cs" />
