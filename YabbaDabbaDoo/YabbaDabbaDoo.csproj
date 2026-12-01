@@ -50,7 +50,7 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Resources\flintstones" />
-    <EmbeddedResource Include="Assets\Sounds\helicopter-rotor.ogg" />
+    <EmbeddedResource Include="Assets\Sounds\helicopter-rotor.wav" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />

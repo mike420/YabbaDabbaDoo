@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.1.5</td>
+    <td>
+    <ul>
+      <li>The airship's propeller sound is now read straight from the mod, instead of being written to BepInEx's cache and loaded from there with a web request.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.1.4</td>
     <td>
     <ul>
