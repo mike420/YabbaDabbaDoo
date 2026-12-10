@@ -100,13 +100,11 @@
     <Content Include="Package\CHANGELOG.md" />
     <Content Include="Package\README.md" />
     <Content Include="UpdateManifest.ps1" Visible="false" />
-    <Content Include="UpdateNexusReadme.ps1" Visible="false" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" Visible="false" />
     <None Include="packages.config" Visible="false" />
     <None Include="README.md" Visible="false" />
-    <None Include="Nexus\README.txt" />
     <EmbeddedResource Include="Assets\Translations\English\YabbaDabbaDoo.json">
       <LogicalName>translations/English.json</LogicalName>
     </EmbeddedResource>
@@ -134,7 +132,6 @@
       <PackageVersion>$(Major).$(Minor).$(Patch)</PackageVersion>
       <VersionString>$(Major).$(Minor).$(Patch)</VersionString>
       <ThunderPackage>$(ProjectDir)\ThunderStore\$(PackageName)</ThunderPackage>
-      <NexusPackage>$(ProjectDir)\Nexus\$(PackageName)</NexusPackage>
       <AssetsDir>$(ProjectDir)\Assets</AssetsDir>
     </PropertyGroup>
   </Target>
@@ -180,10 +177,6 @@ System.IO.File.WriteAllText(ManifestFile, content);
     <Message Text="ManifestFile is @(ManifestFile)" />
     <Message Text="Updating version number in Package\manifest.json" Condition="Exists(@(ManifestFile))" />
     <Exec Command="powershell.exe -ExecutionPolicy Bypass -Command &quot;&amp; { &amp; '$(ProjectDir)UpdateManifest.ps1' -manifestFile '@(ManifestFile)' -versionString '$(PackageVersion)' }&quot;" />
-  </Target>
-  <Target Name="UpdateNexusReadme" AfterTargets="UpdateManifestVersion" Condition=" ('$(Configuration)|$(Platform)' == 'Release|AnyCPU') And ('$(OS)' == 'Windows_NT') ">
-    <Message Text="Updating Nexus\README.txt from Package\README.md" />
-    <Exec Command="powershell.exe -ExecutionPolicy Bypass -Command &quot;&amp; { &amp; '$(ProjectDir)UpdateNexusReadme.ps1' -readmeFile '$(ProjectDir)Package\README.md' -nexusFile '$(ProjectDir)Nexus\README.txt' }&quot;" />
   </Target>
   <Target Name="MakeThunderstorePackage" AfterTargets="UpdateManifestVersion" Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <Error Text="manifest.json not found in Package directory." Condition="!Exists('$(ProjectDir)\Package\manifest.json')" />
