@@ -1355,9 +1355,10 @@ namespace YabbaDabbaDoo.Vehicles
                 {
                     return true;   // stumps
                 }
+                // (by name too: vanilla calls its stumps "_Stub"/"stubbe", mods such as RtDBiomes "Stump", and not every one is typed Tree)
                 string name = Utils.GetPrefabName(destructible.gameObject).ToLowerInvariant();
                 return name.Contains("rock") || name.Contains("stone") || name.Contains("boulder") || name.Contains("stub")
-                    || name.Contains("bush") || name.Contains("shrub");
+                    || name.Contains("stump") || name.Contains("bush") || name.Contains("shrub");
             }
             return false;
         }

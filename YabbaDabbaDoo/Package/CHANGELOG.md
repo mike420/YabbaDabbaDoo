@@ -7,6 +7,14 @@
 </thead>
 <tbody>
   <tr>
+    <td>1.1.7</td>
+    <td>
+    <ul>
+      <li>The car and 4x4 now smash tree stumps from mods that name them "Stump" (such as RtDBiomes), not just vanilla stumps.</li>
+    </ul>
+    </td>
+  </tr>
+  <tr>
     <td>1.1.6</td>
     <td>
     <ul>
